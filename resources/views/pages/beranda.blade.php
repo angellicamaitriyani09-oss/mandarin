@@ -1,221 +1,274 @@
     <section id="page-beranda" class="app-page active-page">
       <div class="beranda-full-container">
-        <!-- Main Dashboard Content -->
         <div>
-          <!-- Hero Banner -->
-          <div class="hero-welcome-card">
+          <!-- Open Hero Section (Langsung di atas kanvas hangat tanpa kotak kartu) -->
+          <div class="hero-welcome-card hero-open-canvas">
             <div class="hero-content">
-              <h2>Selamat datang di Mandarinku!</h2>
-              <p>Teman belajar Mandarin-mu setiap hari.<br>Yuk, mulai perjalanan bahasa yang seru dan menyenangkan!</p>
-              <button class="btn-hero-action" onclick="navigateTo('listening')">
-                <span>Mulai Belajar</span>
-                <span>→</span>
-              </button>
-            </div>
-            <div class="hero-mascot-wrapper">
-              <span class="speech-bubble-mini">你好！</span>
-              <img src="assets/images/panda-mascot.svg" alt="Panda Welcoming" class="hero-mascot-img">
-            </div>
-          </div>
-
-          <!-- Role Access Notice Banner -->
-          <div id="beranda-role-notice" class="modern-banner-card" style="margin-bottom: 1.5rem; padding: 14px 22px; border-radius: 20px; background: linear-gradient(135deg, rgba(236,253,245,0.85), rgba(209,250,229,0.5)); border: 1px solid rgba(167,243,208,0.6); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; box-shadow: 0 4px 16px rgba(16,185,129,0.06);">
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <span style="font-size: 1.6rem; background: rgba(255,255,255,0.8); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">🎓</span>
-              <div>
-                <strong style="font-size: 0.9rem; color: #065f46; display: block;">Akses Siswa Aktif</strong>
-                <span style="font-size: 0.82rem; color: #047857;">Lihat, pelajari, dan kerjakan seluruh paket modul, flashcard, dan bank soal.</span>
+              <div class="kicker-inline">
+                <span class="kicker-dot"></span>
+                <span>KURIKULUM STANDAR HSK 1 – 6</span>
+              </div>
+              <h2>Kuasai Bahasa Mandarin Secara Terstruktur</h2>
+              <p>Pelajari kosakata, tata bahasa, pelafalan audio penutur asli, dan urutan goresan karakter Hanzi dalam ruang belajar yang tenang dan ramah.</p>
+              <div class="hero-cta-group">
+                <button class="btn-hero-action" onclick="navigateTo('hsk')">
+                  <svg class="btn-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                  </svg>
+                  <span>Jelajahi Kurikulum</span>
+                  <span>→</span>
+                </button>
+                <button class="btn-learn-outline" onclick="navigateTo('quiz')">
+                  <svg class="btn-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="6"></circle>
+                    <circle cx="12" cy="12" r="2"></circle>
+                  </svg>
+                  <span>Uji Kemampuan</span>
+                </button>
               </div>
             </div>
-            <div style="display: flex; gap: 8px;">
-              <button onclick="switchUserRole('admin')" style="background: #059669; border: none; color: #ffffff; padding: 7px 18px; border-radius: 9999px; font-size: 0.8rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(5,150,105,0.25);">
-                🛡️ Masuk Mode Admin
+            <div class="hero-mascot-wrapper">
+              <img src="assets/images/panda-mascot.svg" alt="Mandarinku" class="hero-mascot-img">
+            </div>
+          </div>
+
+          <!-- Warm Neutral Session Strip -->
+          <div id="beranda-role-notice" class="editorial-status-bar">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span class="status-icon-box" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+                  <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+                  <line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line>
+                </svg>
+              </span>
+              <div>
+                <strong class="editorial-status-title">Sesi Pelajar Aktif</strong>
+                <span class="editorial-status-desc">Seluruh progres latihan, skor kuis, dan capaian EXP tersinkronisasi ke akun Anda.</span>
+              </div>
+            </div>
+            <div>
+              <button onclick="switchUserRole('admin')" class="btn-status-dark">
+                Buka Panel Pengelola →
               </button>
             </div>
           </div>
 
-          <!-- Mulai Belajar: 4 Main Skill Cards -->
+          <!-- Empat Keterampilan Bahasa (Rata kiri, stempel pastel lembut, ikon garis 18px kanan atas) -->
           <div class="section-heading-with-icon">
-            <span style="color: var(--primary-pink)">🌸</span> Mulai Belajar
+            <span>Empat Keterampilan Bahasa</span>
           </div>
 
           <div class="skill-cards-grid">
             <!-- Listening Card -->
-            <div class="skill-card" onclick="navigateTo('listening')">
-              <img src="assets/images/panda-listening.svg" alt="Listening Panda" class="skill-card-img">
+            <div class="skill-card skill-card-listening" onclick="navigateTo('listening')">
+              <div class="skill-card-top-row">
+                <div class="skill-stamp skill-stamp-listening">听力</div>
+                <span class="skill-corner-icon skill-icon-listening" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                  </svg>
+                </span>
+              </div>
               <h3 class="skill-card-title">Listening</h3>
-              <p class="skill-card-desc">Latih telingamu dengan berbagai audio seru percakapan penutur asli.</p>
-              <div class="skill-card-btn-arrow">→</div>
+              <p class="skill-card-desc">Pemahaman audio percakapan penutur asli dan identifikasi intonasi empat nada.</p>
+              <div class="skill-card-link">Mulai latihan →</div>
             </div>
 
             <!-- Speaking Card -->
-            <div class="skill-card" onclick="navigateTo('speaking')">
-              <img src="assets/images/panda-speaking.svg" alt="Speaking Panda" class="skill-card-img">
+            <div class="skill-card skill-card-speaking" onclick="navigateTo('speaking')">
+              <div class="skill-card-top-row">
+                <div class="skill-stamp skill-stamp-speaking">口语</div>
+                <span class="skill-corner-icon skill-icon-speaking" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                  </svg>
+                </span>
+              </div>
               <h3 class="skill-card-title">Speaking</h3>
-              <p class="skill-card-desc">Berlatih berbicara dan tingkatkan pelafalan dengan AI Voice Recognition.</p>
-              <div class="skill-card-btn-arrow">→</div>
+              <p class="skill-card-desc">Evaluasi pelafalan suara secara langsung dengan pengenalan ucapan berbasis AI.</p>
+              <div class="skill-card-link">Mulai latihan →</div>
             </div>
 
             <!-- Reading Card -->
-            <div class="skill-card" onclick="navigateTo('reading')">
-              <img src="assets/images/panda-reading.svg" alt="Reading Panda" class="skill-card-img">
+            <div class="skill-card skill-card-reading" onclick="navigateTo('reading')">
+              <div class="skill-card-top-row">
+                <div class="skill-stamp skill-stamp-reading">阅读</div>
+                <span class="skill-corner-icon skill-icon-reading" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                  </svg>
+                </span>
+              </div>
               <h3 class="skill-card-title">Reading</h3>
-              <p class="skill-card-desc">Baca cerita pendek dan teks interaktif dalam karakter Hanzi & Pinyin.</p>
-              <div class="skill-card-btn-arrow">→</div>
+              <p class="skill-card-desc">Analisis teks bacaan, dialog kontekstual, dan anotasi kosakata Pinyin.</p>
+              <div class="skill-card-link">Mulai latihan →</div>
             </div>
 
             <!-- Writing Card -->
-            <div class="skill-card" onclick="navigateTo('writing')">
-              <img src="assets/images/panda-writing.svg" alt="Writing Panda" class="skill-card-img">
+            <div class="skill-card skill-card-writing" onclick="navigateTo('writing')">
+              <div class="skill-card-top-row">
+                <div class="skill-stamp skill-stamp-writing">书写</div>
+                <span class="skill-corner-icon skill-icon-writing" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                    <path d="M2 2l7.586 7.586"></path>
+                    <circle cx="11" cy="11" r="2"></circle>
+                  </svg>
+                </span>
+              </div>
               <h3 class="skill-card-title">Writing</h3>
-              <p class="skill-card-desc">Tulis huruf Hanzi animasi goresan dan cek tata bahasa otomatis berbasis AI.</p>
-              <div class="skill-card-btn-arrow">→</div>
+              <p class="skill-card-desc">Latihan urutan goresan karakter Tian Zi Ge dan koreksi tata bahasa otomatis.</p>
+              <div class="skill-card-link">Mulai latihan →</div>
             </div>
           </div>
 
-          <!-- Highlight Banner: Kumpulan Cerita Mandarin HSK 1 - 6 -->
-          <div class="modern-feature-banner" style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border-radius: 22px; padding: 22px 26px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; box-shadow: 0 8px 24px rgba(234, 88, 12, 0.08); border: 1px solid rgba(253, 186, 116, 0.4);">
-            <div style="display: flex; align-items: center; gap: 16px;">
-              <div style="font-size: 2.2rem; background: rgba(255,255,255,0.9); width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(234,88,12,0.12); flex-shrink: 0;">🏮</div>
+          <!-- Bagian Literasi, Latihan & Referensi -->
+          <div class="editorial-feature-grid">
+            <div class="modern-feature-card editorial-surface-card" onclick="navigateTo('cerita')">
               <div>
-                <span class="role-badge" style="background: #ea580c; color: #fff; font-size: 0.72rem; padding: 3px 10px; font-weight: 800; border-radius: 9999px;">FITUR CERITA</span>
-                <h3 style="font-size: 1.15rem; font-weight: 800; color: #7c2d12; margin: 4px 0 3px 0;">Kumpulan Cerita Mandarin HSK 1 - 6</h3>
-                <p style="font-size: 0.84rem; color: #9a3412; margin: 0; line-height: 1.45;">Tingkatkan literasi lewat dongeng klasik, fabel idiom Chengyu, dan kuis pemahaman interaktif.</p>
+                <div class="editorial-card-header">
+                  <div class="kicker-inline">
+                    <svg class="kicker-icon-svg" style="color: #2F855A;" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                    <span>LITERASI &amp; WACANA</span>
+                  </div>
+                  <span class="editorial-hanzi-mark">故事</span>
+                </div>
+                <h4 class="editorial-card-title">Wacana &amp; Cerita HSK 1 – 6</h4>
+                <p class="editorial-card-desc">24 bacaan bertingkat lengkap dengan anotasi Pinyin, audio kalimat, dan kuis pemahaman.</p>
               </div>
+              <span class="editorial-card-link">Baca Wacana →</span>
             </div>
-            <button class="btn-primary-sakura" style="background: linear-gradient(135deg, #ea580c, #c2410c); margin: 0; padding: 10px 22px; font-size: 0.88rem; white-space: nowrap; border-radius: 9999px; box-shadow: 0 4px 14px rgba(234,88,12,0.3);" onclick="navigateTo('cerita')">
-              📖 Jelajahi Cerita Sekarang →
-            </button>
+
+            <div class="modern-feature-card editorial-surface-card" onclick="navigateTo('game-arena')">
+              <div>
+                <div class="editorial-card-header">
+                  <div class="kicker-inline">
+                    <svg class="kicker-icon-svg" style="color: #D9534F;" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    <span>LATIHAN KOGNITIF</span>
+                  </div>
+                  <span class="editorial-hanzi-mark">练习</span>
+                </div>
+                <h4 class="editorial-card-title">Arena Latihan Interaktif</h4>
+                <p class="editorial-card-desc">Pelatih 4 nada, penggabungan kosakata, kartu memori, dan pemetaan Pinyin–Hanzi.</p>
+              </div>
+              <span class="editorial-card-link">Mulai Latihan →</span>
+            </div>
+
+            <div class="modern-feature-card editorial-surface-card" onclick="navigateTo('fitur-pintar')">
+              <div>
+                <div class="editorial-card-header">
+                  <div class="kicker-inline">
+                    <svg class="kicker-icon-svg" style="color: #2B6CB0;" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    <span>REFERENSI &amp; ANALISIS</span>
+                  </div>
+                  <span class="editorial-hanzi-mark">字解</span>
+                </div>
+                <h4 class="editorial-card-title">Anatomi Karakter &amp; Alat Studi</h4>
+                <p class="editorial-card-desc">Bedah radikal Hanzi, pewarna nada otomatis, cetak lembar tulis PDF, dan kamus cepat.</p>
+              </div>
+              <span class="editorial-card-link">Buka Perangkat →</span>
+            </div>
           </div>
 
-          <!-- Highlight Grid: Arena Game Mandarin & Fitur Cerdas -->
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 2rem;">
-            <!-- Card 1: Arena Game -->
-            <div class="modern-feature-card" style="background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border-radius: 22px; padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 8px 24px rgba(139, 92, 246, 0.08); border: 1px solid rgba(221, 214, 254, 0.5);" onclick="navigateTo('game-arena')">
-              <div style="display: flex; align-items: center; gap: 14px;">
-                <div style="font-size: 2.2rem; background: rgba(255,255,255,0.9); width: 50px; height: 50px; border-radius: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(139,92,246,0.14); flex-shrink: 0;">🎮</div>
-                <div>
-                  <span class="role-badge" style="background: #8b5cf6; color: #fff; font-size: 0.7rem; padding: 2px 8px; font-weight: 800; border-radius: 9999px;">GAME ARENA</span>
-                  <h4 style="font-size: 1.05rem; font-weight: 800; color: #5b21b6; margin: 3px 0 2px 0;">Arena Game Mandarin</h4>
-                  <p style="font-size: 0.8rem; color: #6d28d9; margin: 0;">Tone Trainer, Word Link & Memory Match.</p>
-                </div>
-              </div>
-              <button class="btn-primary-sakura" style="background: #8b5cf6; margin: 0; padding: 8px 18px; font-size: 0.82rem; white-space: nowrap; border-radius: 9999px; box-shadow: 0 4px 12px rgba(139,92,246,0.25);" onclick="event.stopPropagation(); navigateTo('game-arena')">
-                Main ➔
-              </button>
-            </div>
-
-            <!-- Card 2: Fitur Cerdas & Alat Bantu -->
-            <div class="modern-feature-card" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 22px; padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08); border: 1px solid rgba(186, 230, 253, 0.5);" onclick="navigateTo('fitur-pintar')">
-              <div style="display: flex; align-items: center; gap: 14px;">
-                <div style="font-size: 2.2rem; background: rgba(255,255,255,0.9); width: 50px; height: 50px; border-radius: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(2,132,199,0.14); flex-shrink: 0;">💡</div>
-                <div>
-                  <span class="role-badge" style="background: #0284c7; color: #fff; font-size: 0.7rem; padding: 2px 8px; font-weight: 800; border-radius: 9999px;">SMART TOOLS</span>
-                  <h4 style="font-size: 1.05rem; font-weight: 800; color: #0369a1; margin: 3px 0 2px 0;">Fitur Cerdas & Alat Bantu</h4>
-                  <p style="font-size: 0.8rem; color: #0284c7; margin: 0;">Pewarna Nada, Anatomi & Kamus Cepat.</p>
-                </div>
-              </div>
-              <button class="btn-primary-sakura" style="background: #0284c7; margin: 0; padding: 8px 18px; font-size: 0.82rem; white-space: nowrap; border-radius: 9999px; box-shadow: 0 4px 12px rgba(2,132,199,0.25);" onclick="event.stopPropagation(); navigateTo('fitur-pintar')">
-                Buka ➔
-              </button>
-            </div>
-          </div>
-
-          <!-- Modul Pembelajaran Interaktif HSK 1 - 6 (Home Level Selector) -->
+          <!-- Silabus Kurikulum HSK 1 - 6 -->
           <div class="section-heading-with-icon" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-            <div><span style="color: var(--primary-pink)">📚</span> Modul Pembelajaran HSK 1 - 6</div>
-            <button class="btn-learn-outline" style="padding: 4px 12px; font-size: 0.8rem; margin: 0;" onclick="navigateTo('hsk')">Lihat Semua Level HSK →</button>
+            <span>Silabus Kurikulum HSK 1 – 6</span>
+            <button class="btn-learn-outline" style="padding: 6px 14px; font-size: 0.8rem; margin: 0;" onclick="navigateTo('hsk')">Lihat Silabus Lengkap →</button>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 2.2rem;">
-            <!-- HSK 1 Card -->
-            <div class="modern-course-card" style="background: #ffffff; border-radius: 20px; padding: 20px; margin: 0; display: flex; align-items: center; gap: 16px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.04); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
-              <div style="width: 50px; height: 50px; border-radius: 50%; background: #ecfdf5; color: #10b981; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">🌱</div>
+          <div class="editorial-hsk-grid">
+            <div class="modern-course-card editorial-hsk-card">
+              <div class="hsk-level-monogram hsk-lv-1">H1</div>
               <div style="flex: 1;">
-                <span class="role-badge" style="background: #ecfdf5; color: #059669; font-weight: 800; font-size: 0.72rem; padding: 2px 10px; border-radius: 9999px;">HSK 1 • Pemula</span>
-                <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--dark-text); margin: 3px 0 2px 0;">Fondasi Mandarin Dasar</h4>
-                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">150 Kosakata, Pinyin 4 Nada & Pola 是.</p>
+                <span class="hsk-level-meta">HSK 1 · 150 Kata</span>
+                <h4 class="hsk-card-heading">Fondasi Mandarin Dasar</h4>
+                <p class="hsk-card-sub">Pinyin 4 Nada · Pola 是 · Pertanyaan dasar</p>
               </div>
-              <div style="display: flex; flex-direction: column; gap: 6px;">
-                <button class="btn-primary-sakura" style="padding: 7px 14px; font-size: 0.8rem; margin: 0; border-radius: 9999px;" onclick="openModuleDetailPage('mod-hsk-1', 'materi')">📖 Materi</button>
-                <button class="btn-learn-outline" style="padding: 6px 12px; font-size: 0.75rem; margin: 0; border-radius: 9999px;" onclick="openModuleDetailPage('mod-hsk-1', 'contoh')">💡 Soal</button>
+              <div class="hsk-card-actions">
+                <button class="btn-primary-sakura" onclick="openModuleDetailPage('mod-hsk-1', 'materi')">Materi</button>
+                <button class="btn-learn-outline" onclick="openModuleDetailPage('mod-hsk-1', 'contoh')">Latihan</button>
               </div>
             </div>
 
-            <!-- HSK 2 Card -->
-            <div class="modern-course-card" style="background: #ffffff; border-radius: 20px; padding: 20px; margin: 0; display: flex; align-items: center; gap: 16px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.04); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
-              <div style="width: 50px; height: 50px; border-radius: 50%; background: #cff4fc; color: #06b6d4; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">🌿</div>
+            <div class="modern-course-card editorial-hsk-card">
+              <div class="hsk-level-monogram hsk-lv-2">H2</div>
               <div style="flex: 1;">
-                <span class="role-badge" style="background: #cff4fc; color: #0891b2; font-weight: 800; font-size: 0.72rem; padding: 2px 10px; border-radius: 9999px;">HSK 2 • Percakapan</span>
-                <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--dark-text); margin: 3px 0 2px 0;">Komunikasi Sehari-hari</h4>
-                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">300 Kosakata, Kalimat 比 & Pola 在...呢.</p>
+                <span class="hsk-level-meta">HSK 2 · 300 Kata</span>
+                <h4 class="hsk-card-heading">Komunikasi Sehari-hari</h4>
+                <p class="hsk-card-sub">Komparasi 比 · Progresif 在…呢 · Aspek 过</p>
               </div>
-              <div style="display: flex; flex-direction: column; gap: 6px;">
-                <button class="btn-primary-sakura" style="padding: 7px 14px; font-size: 0.8rem; margin: 0; border-radius: 9999px;" onclick="openModuleDetailPage('mod-hsk-2', 'materi')">📖 Materi</button>
-                <button class="btn-learn-outline" style="padding: 6px 12px; font-size: 0.75rem; margin: 0; border-radius: 9999px;" onclick="openModuleDetailPage('mod-hsk-2', 'contoh')">💡 Soal</button>
+              <div class="hsk-card-actions">
+                <button class="btn-primary-sakura" onclick="openModuleDetailPage('mod-hsk-2', 'materi')">Materi</button>
+                <button class="btn-learn-outline" onclick="openModuleDetailPage('mod-hsk-2', 'contoh')">Latihan</button>
               </div>
             </div>
 
-            <!-- HSK 3 Card -->
-            <div class="modern-course-card" style="background: #ffffff; border-radius: 20px; padding: 20px; margin: 0; display: flex; align-items: center; gap: 16px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.04); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
-              <div style="width: 50px; height: 50px; border-radius: 50%; background: #dbeafe; color: #3b82f6; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">🌳</div>
+            <div class="modern-course-card editorial-hsk-card">
+              <div class="hsk-level-monogram hsk-lv-3">H3</div>
               <div style="flex: 1;">
-                <span class="role-badge" style="background: #dbeafe; color: #1d4ed8; font-weight: 800; font-size: 0.72rem; padding: 2px 10px; border-radius: 9999px;">HSK 3 • Menengah</span>
-                <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--dark-text); margin: 3px 0 2px 0;">Tata Bahasa & Cerita</h4>
-                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">600 Kosakata, Pola 把 & 虽然...但是...</p>
+                <span class="hsk-level-meta">HSK 3 · 600 Kata</span>
+                <h4 class="hsk-card-heading">Struktur Kalimat &amp; Dialog</h4>
+                <p class="hsk-card-sub">Kalimat 把 · Konjungsi 虽然…但是…</p>
               </div>
-              <div style="display: flex; flex-direction: column; gap: 6px;">
-                <button class="btn-primary-sakura" style="padding: 7px 14px; font-size: 0.8rem; margin: 0; border-radius: 9999px;" onclick="openModuleDetailPage('mod-hsk-3', 'materi')">📖 Materi</button>
-                <button class="btn-learn-outline" style="padding: 6px 12px; font-size: 0.75rem; margin: 0; border-radius: 9999px;" onclick="openModuleDetailPage('mod-hsk-3', 'contoh')">💡 Soal</button>
+              <div class="hsk-card-actions">
+                <button class="btn-primary-sakura" onclick="openModuleDetailPage('mod-hsk-3', 'materi')">Materi</button>
+                <button class="btn-learn-outline" onclick="openModuleDetailPage('mod-hsk-3', 'contoh')">Latihan</button>
               </div>
             </div>
 
-            <!-- HSK 4 Card -->
-            <div class="modern-course-card" style="background: #ffffff; border-radius: 20px; padding: 20px; margin: 0; display: flex; align-items: center; gap: 16px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.04); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
-              <div style="width: 50px; height: 50px; border-radius: 50%; background: #f3e8ff; color: #8b5cf6; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">🍁</div>
+            <div class="modern-course-card editorial-hsk-card">
+              <div class="hsk-level-monogram hsk-lv-4">H4</div>
               <div style="flex: 1;">
-                <span class="role-badge" style="background: #f3e8ff; color: #6d28d9; font-weight: 800; font-size: 0.72rem; padding: 2px 10px; border-radius: 9999px;">HSK 4 • Lanjutan</span>
-                <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--dark-text); margin: 3px 0 2px 0;">Diskusi & Kalimat Pasif</h4>
-                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">1.200 Kosakata, Bentuk 被 & 无论...都...</p>
+                <span class="hsk-level-meta">HSK 4 · 1.200 Kata</span>
+                <h4 class="hsk-card-heading">Diskusi &amp; Kalimat Pasif</h4>
+                <p class="hsk-card-sub">Bentuk 被 · Pola 无论…都… · Esai pendek</p>
               </div>
-              <div style="display: flex; flex-direction: column; gap: 6px;">
-                <button class="btn-primary-sakura" style="padding: 7px 14px; font-size: 0.8rem; margin: 0; border-radius: 9999px;" onclick="openModuleDetailPage('mod-hsk-4', 'materi')">📖 Materi</button>
-                <button class="btn-learn-outline" style="padding: 6px 12px; font-size: 0.75rem; margin: 0; border-radius: 9999px;" onclick="openModuleDetailPage('mod-hsk-4', 'contoh')">💡 Soal</button>
+              <div class="hsk-card-actions">
+                <button class="btn-primary-sakura" onclick="openModuleDetailPage('mod-hsk-4', 'materi')">Materi</button>
+                <button class="btn-learn-outline" onclick="openModuleDetailPage('mod-hsk-4', 'contoh')">Latihan</button>
               </div>
             </div>
 
-            <!-- HSK 5 Card -->
-            <div class="modern-course-card" style="background: #ffffff; border-radius: 20px; padding: 20px; margin: 0; display: flex; align-items: center; gap: 16px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.04); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
-              <div style="width: 50px; height: 50px; border-radius: 50%; background: #fce7f3; color: #ec4899; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">🌸</div>
+            <div class="modern-course-card editorial-hsk-card">
+              <div class="hsk-level-monogram hsk-lv-5">H5</div>
               <div style="flex: 1;">
-                <span class="role-badge" style="background: #fce7f3; color: #be185d; font-weight: 800; font-size: 0.72rem; padding: 2px 10px; border-radius: 9999px;">HSK 5 • Mahir</span>
-                <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--dark-text); margin: 3px 0 2px 0;">Fasih Opini & Wacana</h4>
-                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">2.500 Kosakata, 合作共赢 & Berita.</p>
+                <span class="hsk-level-meta">HSK 5 · 2.500 Kata</span>
+                <h4 class="hsk-card-heading">Opini &amp; Wacana Formal</h4>
+                <p class="hsk-card-sub">Bahasa tulis resmi · Artikel berita &amp; bisnis</p>
               </div>
-              <div style="display: flex; flex-direction: column; gap: 6px;">
-                <button class="btn-primary-sakura" style="padding: 7px 14px; font-size: 0.8rem; margin: 0; border-radius: 9999px;" onclick="openModuleDetailPage('mod-hsk-5', 'materi')">📖 Materi</button>
-                <button class="btn-learn-outline" style="padding: 6px 12px; font-size: 0.75rem; margin: 0; border-radius: 9999px;" onclick="openModuleDetailPage('mod-hsk-5', 'contoh')">💡 Soal</button>
+              <div class="hsk-card-actions">
+                <button class="btn-primary-sakura" onclick="openModuleDetailPage('mod-hsk-5', 'materi')">Materi</button>
+                <button class="btn-learn-outline" onclick="openModuleDetailPage('mod-hsk-5', 'contoh')">Latihan</button>
               </div>
             </div>
 
-            <!-- HSK 6 Card -->
-            <div class="modern-course-card" style="background: #ffffff; border-radius: 20px; padding: 20px; margin: 0; display: flex; align-items: center; gap: 16px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.04); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
-              <div style="width: 50px; height: 50px; border-radius: 50%; background: #fef3c7; color: #d97706; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">👑</div>
+            <div class="modern-course-card editorial-hsk-card">
+              <div class="hsk-level-monogram hsk-lv-6">H6</div>
               <div style="flex: 1;">
-                <span class="role-badge" style="background: #fef3c7; color: #b45309; font-weight: 800; font-size: 0.72rem; padding: 2px 10px; border-radius: 9999px;">HSK 6 • Master</span>
-                <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--dark-text); margin: 3px 0 2px 0;">Kesusastraan & Idiom</h4>
-                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">5.000+ Kosakata & Chengyu Klasik.</p>
+                <span class="hsk-level-meta">HSK 6 · 5.000+ Kata</span>
+                <h4 class="hsk-card-heading">Kesusastraan &amp; Idiom Klasik</h4>
+                <p class="hsk-card-sub">Chengyu klasik · Wacana akademik &amp; sastra</p>
               </div>
-              <div style="display: flex; flex-direction: column; gap: 6px;">
-                <button class="btn-primary-sakura" style="padding: 7px 14px; font-size: 0.8rem; margin: 0; border-radius: 9999px;" onclick="openModuleDetailPage('mod-hsk-6', 'materi')">📖 Materi</button>
-                <button class="btn-learn-outline" style="padding: 6px 12px; font-size: 0.75rem; margin: 0; border-radius: 9999px;" onclick="openModuleDetailPage('mod-hsk-6', 'contoh')">💡 Soal</button>
+              <div class="hsk-card-actions">
+                <button class="btn-primary-sakura" onclick="openModuleDetailPage('mod-hsk-6', 'materi')">Materi</button>
+                <button class="btn-learn-outline" onclick="openModuleDetailPage('mod-hsk-6', 'contoh')">Latihan</button>
               </div>
             </div>
           </div>
 
           <!-- Progress Belajarmu, Streak, Poin & Quote Section -->
           <div class="section-heading-with-icon">
-            <span style="color: var(--primary-pink)">🌸</span> Progress Belajarmu & Misi Harian
+            <span>Ringkasan Capaian &amp; Target Harian</span>
           </div>
 
           <div class="home-stats-row" id="home-stats-dynamic-row">

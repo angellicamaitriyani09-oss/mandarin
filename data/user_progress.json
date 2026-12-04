@@ -1,23 +1,24 @@
 {
     "learner@mandarinku.com": {
+        "id": 2,
         "name": "Learner Panda",
         "email": "learner@mandarinku.com",
         "role": "student",
         "level": 2,
-        "exp": 250,
+        "exp": 470,
         "max_exp": 500,
-        "points": 120,
+        "points": 264,
         "streak": 7,
         "study_hours": 18,
-        "completed_modules": 14,
+        "completed_modules": 23,
         "progress": {
-            "listening": 60,
+            "listening": 72,
             "speaking": 40,
-            "reading": 70,
-            "writing": 50
+            "reading": 73,
+            "writing": 56
         },
-        "created_at": "2024-05-20 08:00:00",
-        "id": 1
+        "created_at": "2026-11-20 16:15:20",
+        "updated_at": "2026-11-25 16:09:35"
     },
     "mei.ling@mandarinku.com": {
         "name": "Mei Ling",

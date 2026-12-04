@@ -1,0 +1,11 @@
+.git
+.superpowers
+docs
+tests
+scratch
+laravel_backend
+projek game
+*.sql
+*.py
+*.bak
+node_modules

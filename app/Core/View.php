@@ -83,6 +83,12 @@ class View
         if (!is_dir($cacheDir)) {
             @mkdir($cacheDir, 0777, true);
         }
+        if (!is_dir($cacheDir) || !is_writable($cacheDir) || getenv('VERCEL')) {
+            $cacheDir = rtrim(sys_get_temp_dir(), '/\\') . '/mandarinku_views';
+            if (!is_dir($cacheDir)) {
+                @mkdir($cacheDir, 0777, true);
+            }
+        }
 
         $hash = md5($viewPath);
         $compiledFile = $cacheDir . '/' . $hash . '.php';

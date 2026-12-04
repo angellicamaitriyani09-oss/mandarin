@@ -147,10 +147,16 @@ if (!function_exists('response')) {
     }
 }
 
-// Configure Laravel session storage path in storage/framework/sessions
+// Configure Laravel session storage path (fallback to /tmp on read-only serverless platforms like Vercel)
 $sessionDir = dirname(__DIR__) . '/storage/framework/sessions';
 if (!is_dir($sessionDir)) {
     @mkdir($sessionDir, 0777, true);
+}
+if (!is_dir($sessionDir) || !is_writable($sessionDir) || getenv('VERCEL')) {
+    $sessionDir = rtrim(sys_get_temp_dir(), '/\\') . '/mandarinku_sessions';
+    if (!is_dir($sessionDir)) {
+        @mkdir($sessionDir, 0777, true);
+    }
 }
 if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
     @session_save_path($sessionDir);

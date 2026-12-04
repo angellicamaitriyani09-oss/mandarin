@@ -143,7 +143,7 @@ $overallAvgScore = $totalQuizzesTaken > 0
 </style>
 
 <div class="print-report-header">
-  <h1 style="margin: 0; font-size: 1.5rem; color: #1e293b;">🌸 Laporan Akademik &amp; Transkrip Nilai Siswa Mandarinku</h1>
+  <h1 style="margin: 0; font-size: 1.5rem; color: #1e293b;">Laporan Akademik &amp; Transkrip Nilai Siswa Mandarinku</h1>
   <p style="margin: 4px 0 0; font-size: 0.88rem; color: #64748b;">
     Dicetak pada: <?= date('d M Y H:i') ?> • Total Pengguna: <?= count($users) ?> • Total Kuis Selesai: <?= $totalQuizzesTaken ?> • Rata-rata Nilai: <?= $overallAvgScore ?>%
   </p>
@@ -154,17 +154,17 @@ $overallAvgScore = $totalQuizzesTaken > 0
     <div>
       <h2 style="margin: 0; color: var(--dark-text);">Kelola Pengguna &amp; Laporan Progres Siswa</h2>
       <p style="margin: 4px 0 0; font-size: 0.85rem; color: var(--text-muted);">
-        Pantau XP, streak harian, performa nilai kuis, serta ekspor laporan ke CSV/Excel atau cetak transkrip PDF.
+        Pantau EXP, streak harian, performa nilai kuis, serta ekspor laporan ke CSV/Excel atau cetak transkrip PDF.
       </p>
     </div>
     <div class="no-print" style="display: flex; gap: 10px; flex-wrap: wrap;">
-      <a href="users.php?export=csv" style="background: #059669; color: white; text-decoration: none; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.86rem; display: inline-flex; align-items: center; gap: 6px;">
-        <span>📥</span> Ekspor CSV / Excel
+      <a href="users.php?export=csv" style="background: #059669; color: white; text-decoration: none; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.84rem; display: inline-flex; align-items: center;">
+        Ekspor CSV / Excel
       </a>
-      <button type="button" onclick="window.print()" style="background: #2563eb; color: white; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.86rem; display: inline-flex; align-items: center; gap: 6px;">
-        <span>🖨️</span> Cetak Laporan Nilai (PDF)
+      <button type="button" onclick="window.print()" style="background: #2563eb; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.84rem; display: inline-flex; align-items: center;">
+        Cetak Laporan Nilai (PDF)
       </button>
-      <button type="button" onclick="document.getElementById('addForm').style.display='block'" style="background: var(--primary-pink); color: white; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.86rem;">
+      <button type="button" onclick="document.getElementById('addForm').style.display='block'" style="background: var(--primary-pink); color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.84rem;">
         + Tambah Pengguna
       </button>
     </div>
@@ -244,8 +244,8 @@ $overallAvgScore = $totalQuizzesTaken > 0
               <div style="font-size: 0.78rem; color: var(--text-muted);"><?= number_format((int)($usr['exp'] ?? 0)) ?> / <?= number_format((int)($usr['max_exp'] ?? 500)) ?> EXP</div>
             </td>
             <td>
-              <div style="font-weight: 700;">⭐ <?= number_format((int)($usr['points'] ?? 0)) ?> Pts</div>
-              <div style="font-size: 0.78rem; color: #ea580c; font-weight: 700;">🔥 <?= (int)($usr['streak'] ?? 1) ?> hari</div>
+              <div style="font-weight: 700;"><?= number_format((int)($usr['points'] ?? 0)) ?> Poin</div>
+              <div style="font-size: 0.78rem; color: #ea580c; font-weight: 700;">Streak <?= (int)($usr['streak'] ?? 1) ?> hari</div>
             </td>
             <td>
               <?php if ($qCount > 0): ?>
@@ -278,12 +278,12 @@ $overallAvgScore = $totalQuizzesTaken > 0
 <div class="admin-card">
   <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
     <div>
-      <h2 style="margin: 0; color: var(--dark-text);">📊 Riwayat &amp; Transkrip Nilai Kuis Siswa</h2>
+      <h2 style="margin: 0; color: var(--dark-text);">Riwayat &amp; Transkrip Nilai Kuis Siswa</h2>
       <p style="margin: 4px 0 0; font-size: 0.85rem; color: var(--text-muted);">
         Catatan hasil kuis yang tersinkron secara real-time dari portal belajar siswa.
       </p>
     </div>
-    <input type="text" id="quizHistorySearch" class="no-print" onkeyup="filterQuizHistoryTable()" placeholder="🔍 Cari nama siswa, email, atau HSK..." style="padding: 9px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.86rem; width: 290px;">
+    <input type="text" id="quizHistorySearch" class="no-print" onkeyup="filterQuizHistoryTable()" placeholder="Cari nama siswa, email, atau HSK..." style="padding: 9px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.86rem; width: 290px;">
   </div>
 
   <div style="overflow-x: auto;">

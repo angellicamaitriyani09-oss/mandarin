@@ -62,27 +62,27 @@ $total_smart_items = $smart_anat_count + $smart_lb_count;
   </div>
   <a href="game_arena.php" class="admin-card" style="border-left: 5px solid #7c3aed; text-decoration: none; display: block; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
     <h3 style="margin-top: 0; color: #6d28d9; font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center;">
-      <span>🎮 Konten Game Arena</span>
-      <span style="font-size: 0.75rem; background: #ede9fe; color: #6d28d9; padding: 2px 8px; border-radius: 99px;">Kelola ➔</span>
+      <span>Konten Game Arena</span>
+      <span style="font-size: 0.75rem; background: #ede9fe; color: #6d28d9; padding: 2px 8px; border-radius: 99px;">Kelola →</span>
     </h3>
     <div style="font-size: 2rem; font-weight: 900; color: #4c1d95;"><?= $total_game_items ?></div>
-    <div style="font-size: 0.75rem; color: #7c3aed; margin-top: 4px;">Nada, Pasang Kata, Memori & Cocok Pinyin</div>
+    <div style="font-size: 0.75rem; color: #7c3aed; margin-top: 4px;">Nada, Pasang Kata, Memori &amp; Cocok Pinyin</div>
   </a>
   <a href="fitur_cerdas.php" class="admin-card" style="border-left: 5px solid #0284c7; text-decoration: none; display: block; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
     <h3 style="margin-top: 0; color: #0369a1; font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center;">
-      <span>💡 Item Fitur Cerdas</span>
-      <span style="font-size: 0.75rem; background: #e0f2fe; color: #0284c7; padding: 2px 8px; border-radius: 99px;">Kelola ➔</span>
+      <span>Item Fitur Cerdas</span>
+      <span style="font-size: 0.75rem; background: #e0f2fe; color: #0284c7; padding: 2px 8px; border-radius: 99px;">Kelola →</span>
     </h3>
     <div style="font-size: 2rem; font-weight: 900; color: #0369a1;"><?= $total_smart_items ?></div>
-    <div style="font-size: 0.75rem; color: #0284c7; margin-top: 4px;">Anatomi Karakter & Leaderboard</div>
+    <div style="font-size: 0.75rem; color: #0284c7; margin-top: 4px;">Anatomi Karakter &amp; Leaderboard</div>
   </a>
   <a href="users.php" class="admin-card" style="border-left: 5px solid #059669; text-decoration: none; display: block; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
     <h3 style="margin-top: 0; color: #047857; font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center;">
-      <span>📊 Riwayat Kuis Siswa</span>
-      <span style="font-size: 0.75rem; background: #ecfdf5; color: #059669; padding: 2px 8px; border-radius: 99px;">Laporan ➔</span>
+      <span>Riwayat Kuis Siswa</span>
+      <span style="font-size: 0.75rem; background: #ecfdf5; color: #059669; padding: 2px 8px; border-radius: 99px;">Laporan →</span>
     </h3>
     <div style="font-size: 2rem; font-weight: 900; color: #065f46;"><?= $quiz_history_count ?></div>
-    <div style="font-size: 0.75rem; color: #059669; margin-top: 4px;">Rata-rata Nilai: <?= $quiz_avg_score ?>% • Ekspor & Cetak PDF</div>
+    <div style="font-size: 0.75rem; color: #059669; margin-top: 4px;">Rata-rata Nilai: <?= $quiz_avg_score ?>% • Ekspor &amp; Cetak PDF</div>
   </a>
 </div>
 

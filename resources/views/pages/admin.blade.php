@@ -19,91 +19,91 @@
       <div class="dashboard-layout">
         <!-- Left Admin Navigation Menu -->
         <aside class="sidebar-panel">
-          <div style="padding: 0 10px 14px 10px; border-bottom: 1px solid #fce7f3; margin-bottom: 10px;">
-            <span class="role-badge" style="background: #eff6ff; color: #1e40af; font-weight: 800;">🛡️ PANEL PENGELOLA</span>
-            <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--dark-text); margin-top: 4px;">Pusat Manajemen</h4>
+          <div style="padding: 0 12px 14px 12px; border-bottom: 1px solid var(--card-border); margin-bottom: 12px;">
+            <span class="role-badge" style="background: #eff6ff; color: #1e40af; font-weight: 800;">PANEL PENGELOLA</span>
+            <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--dark-text); margin-top: 6px;">Pusat Manajemen</h4>
           </div>
 
-          <div style="font-size: 0.7rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; padding: 6px 12px 2px; letter-spacing: 0.5px;">Ringkasan & Siswa</div>
+          <div style="font-size: 0.68rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; padding: 6px 12px 4px; letter-spacing: 0.5px;">Ringkasan &amp; Siswa</div>
           <ul class="sidebar-menu" style="margin-bottom: 10px;">
             <li>
               <button class="sidebar-link active" onclick="switchAdminTab('overview')">
-                <span>📊</span> <span>Ringkasan & Metrik</span>
+                <span>Ringkasan &amp; Metrik</span>
               </button>
             </li>
             <li>
               <button class="sidebar-link" onclick="switchAdminTab('students')">
-                <span>👥</span> <span>Data Siswa & Aktivitas</span>
+                <span>Data Siswa &amp; Aktivitas</span>
               </button>
             </li>
           </ul>
 
-          <div style="font-size: 0.7rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; padding: 6px 12px 2px; letter-spacing: 0.5px;">Kurikulum & Materi</div>
+          <div style="font-size: 0.68rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; padding: 6px 12px 4px; letter-spacing: 0.5px;">Kurikulum &amp; Materi</div>
           <ul class="sidebar-menu" style="margin-bottom: 10px;">
             <li>
               <button class="sidebar-link" onclick="switchAdminTab('modules')">
-                <span>📚</span> <span>Kelola Modul Ajar</span>
+                <span>Kelola Modul Ajar</span>
               </button>
             </li>
             <li>
               <button class="sidebar-link" onclick="switchAdminTab('quizzes')">
-                <span>📝</span> <span>Kelola Soal & Kuis</span>
+                <span>Kelola Soal &amp; Kuis</span>
               </button>
             </li>
             <li>
               <button class="sidebar-link" onclick="switchAdminTab('flashcards')">
-                <span>🃏</span> <span>Kelola Flashcard</span>
+                <span>Kelola Flashcard</span>
               </button>
             </li>
           </ul>
 
-          <div style="font-size: 0.7rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; padding: 6px 12px 2px; letter-spacing: 0.5px;">Game & Fitur Pintar</div>
+          <div style="font-size: 0.68rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; padding: 6px 12px 4px; letter-spacing: 0.5px;">Game &amp; Perangkat Studi</div>
           <ul class="sidebar-menu" style="margin-bottom: 10px;">
             <li>
               <button class="sidebar-link" onclick="switchAdminTab('game_arena')">
-                <span>🎮</span> <span>Kelola Game Arena</span>
+                <span>Kelola Game Arena</span>
               </button>
             </li>
             <li>
               <button class="sidebar-link" onclick="switchAdminTab('fitur_cerdas')">
-                <span>💡</span> <span>Kelola Fitur Cerdas</span>
+                <span>Kelola Fitur Cerdas</span>
               </button>
             </li>
           </ul>
 
-          <div style="font-size: 0.7rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; padding: 6px 12px 2px; letter-spacing: 0.5px;">Navigasi Sistem</div>
+          <div style="font-size: 0.68rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; padding: 6px 12px 4px; letter-spacing: 0.5px;">Navigasi Sistem</div>
           <ul class="sidebar-menu">
             <li>
               <button class="sidebar-link" onclick="navigateTo('beranda')">
-                <span>👁️</span> <span>Lihat Tampilan Siswa</span>
+                <span>Lihat Tampilan Siswa</span>
               </button>
             </li>
             <li>
-              <a href="admin/index.php" target="_blank" class="sidebar-link" style="text-decoration: none; color: #1e40af; background: #eff6ff; font-weight: 800; border: 1px solid #bfdbfe; border-radius: 8px; margin-top: 6px; display: flex; align-items: center; gap: 8px; padding: 10px 14px;">
-                <span>⚙️</span> <span>Dashboard Backend ↗</span>
+              <a href="admin/index.php" target="_blank" class="sidebar-link" style="text-decoration: none; color: #1e40af; background: #eff6ff; font-weight: 700; border: 1px solid #bfdbfe; border-radius: 8px; margin-top: 6px; display: flex; align-items: center; justify-content: space-between; padding: 10px 14px;">
+                <span>Dashboard Backend</span>
+                <span>↗</span>
               </a>
             </li>
           </ul>
 
-          <div style="margin-top: 2rem; padding: 12px; background: #fff0f3; border-radius: 12px; border: 1px solid #fbcfe8;">
-            <div style="font-size: 0.78rem; font-weight: 800; color: var(--primary-pink); margin-bottom: 4px;">Mode Pengelola Aktif</div>
-            <p style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.4; margin: 0;">Semua perubahan materi, soal, dan flashcard langsung tersimpan ke sistem.</p>
+          <div style="margin-top: 1.5rem; padding: 12px; background: var(--card-bg); border-radius: 10px; border: 1px solid var(--card-border);">
+            <div style="font-size: 0.76rem; font-weight: 800; color: var(--dark-text); margin-bottom: 4px;">Mode Pengelola Aktif</div>
+            <p style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; margin: 0;">Seluruh pembaruan materi, soal, dan flashcard langsung tersinkronisasi ke database.</p>
           </div>
         </aside>
 
         <!-- Right Main Content Area -->
         <div style="flex: 1;">
           <!-- Header Banner Pengelola -->
-          <div class="module-header-banner" style="background: linear-gradient(135deg, #eff6ff 0%, #fdf2f8 100%); border: 1.5px solid #bfdbfe; margin-bottom: 1.5rem;">
+          <div class="module-header-banner" style="margin-bottom: 1.5rem;">
             <div>
               <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 4px;">
                 <span class="role-badge" style="background: #1e3a8a; color: #fff; font-weight: 800;">ADMINISTRATOR</span>
                 <span style="font-size: 0.8rem; color: var(--text-muted);">Sistem Manajemen Konten Mandarinku</span>
               </div>
-              <h2 class="module-header-title" style="color: #1e3a8a;">Dashboard Pengelola & Pembuat Materi</h2>
-              <p class="module-header-desc">Kelola konten modul pembelajaran HSK 1 - 6, buat butir kuis baru, tambahkan kartu flashcard hafalan kosakata, serta pantau progres belajar seluruh siswa.</p>
+              <h2 class="module-header-title">Dashboard Pengelola &amp; Kurikulum</h2>
+              <p class="module-header-desc">Kelola modul pembelajaran HSK 1 – 6, susun butir soal ujian, perbarui kartu kosakata flashcard, dan pantau progres belajar siswa.</p>
             </div>
-            <img src="assets/images/panda-mascot.svg" alt="Panda Admin" style="width: 100px; height: auto;">
           </div>
 
           <!-- Dynamic Container for Admin Subtabs -->

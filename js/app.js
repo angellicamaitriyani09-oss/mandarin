@@ -4770,19 +4770,27 @@ function applyThemeMode(isDark, showFeedback = true) {
     } catch(e) {}
   }
 
-  const icon = isDark ? '☀️' : '🌙';
-  const label = isDark ? 'Terang' : 'Gelap';
+  const sunSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+  const moonSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+  const iconHtml = isDark ? sunSvg : moonSvg;
+  const label = isDark ? 'Tema Terang' : 'Tema Gelap';
 
   const dIcon = document.getElementById('theme-toggle-icon');
   const dText = document.getElementById('theme-toggle-text');
-  if (dIcon) dIcon.textContent = icon;
+  if (dIcon) {
+    dIcon.style.display = 'inline-flex';
+    dIcon.innerHTML = iconHtml;
+  }
   if (dText) dText.textContent = label;
 
-  document.querySelectorAll('.mobile-theme-icon').forEach(el => el.textContent = icon);
+  document.querySelectorAll('.mobile-theme-icon').forEach(el => {
+    el.style.display = 'inline-flex';
+    el.innerHTML = iconHtml;
+  });
   document.querySelectorAll('.mobile-theme-text').forEach(el => el.textContent = label);
 
   if (showFeedback && typeof showToast === 'function') {
-    showToast(isDark ? 'Mode Gelap diaktifkan 🌙' : 'Mode Terang diaktifkan ☀️');
+    showToast(isDark ? 'Mode Gelap diaktifkan' : 'Mode Terang diaktifkan');
   }
 }
 
@@ -4791,19 +4799,20 @@ function toggleThemeMode() {
   applyThemeMode(!isCurrentlyDark, true);
 }
 
-// Sakura Petals background generator
+// Sakura Petals background generator (Minimalist & Calm)
 function initFallingSakura() {
   const container = document.getElementById("sakura-bg-decor");
   if (!container) return;
-  const count = 20;
+  const count = 6;
   for (let i = 0; i < count; i++) {
     const petal = document.createElement("div");
     petal.className = "falling-petal";
+    const size = 8 + Math.random() * 4;
     petal.style.left = `${Math.random() * 100}vw`;
-    petal.style.animationDuration = `${6 + Math.random() * 7}s`;
-    petal.style.animationDelay = `${Math.random() * 5}s`;
-    petal.style.width = `${12 + Math.random() * 14}px`;
-    petal.style.height = `${12 + Math.random() * 14}px`;
+    petal.style.animationDuration = `${14 + Math.random() * 10}s`;
+    petal.style.animationDelay = `${Math.random() * 8}s`;
+    petal.style.width = `${size}px`;
+    petal.style.height = `${size}px`;
     container.appendChild(petal);
   }
 }
@@ -5068,63 +5077,50 @@ function updateUserNavDisplay() {
     }
   }
 
-  // Update quick role switcher pill in navbar
+  // Update role indicator inside unified profile dropdown
   const pillIcon = document.getElementById("nav-role-icon");
   const pillText = document.getElementById("nav-role-text");
-  const pillBox = document.getElementById("nav-role-badge-pill");
-  if (pillIcon && pillText && pillBox) {
-    if (isAdmin) {
-      pillIcon.textContent = "🛡️";
-      pillText.textContent = "Mode Admin (Pengelola)";
-      pillText.style.color = "#1e40af";
-      pillBox.style.background = "#eff6ff";
-      pillBox.style.borderColor = "#93c5fd";
-    } else {
-      pillIcon.textContent = "👨‍🎓";
-      pillText.textContent = "Mode Siswa (Pelajar)";
-      pillText.style.color = "#059669";
-      pillBox.style.background = "#ecfdf5";
-      pillBox.style.borderColor = "#a7f3d0";
-    }
+  if (pillText) {
+    if (pillIcon) pillIcon.textContent = "";
+    pillText.textContent = isAdmin ? "Mode Administrator" : "Mode Siswa";
   }
 
-  // Update beranda-role-notice banner
+  // Update beranda-role-notice banner (Warm neutral strip with Shield / Sliders line icon)
   const roleNoticeEl = document.getElementById("beranda-role-notice");
   if (roleNoticeEl) {
+    const shieldSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`;
+    const slidersSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>`;
+
     if (isAdmin) {
-      roleNoticeEl.style.background = "linear-gradient(135deg, #eff6ff, #fdf2f8)";
-      roleNoticeEl.style.borderColor = "#bfdbfe";
       roleNoticeEl.innerHTML = `
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 1.5rem;">🛡️</span>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span class="status-icon-box status-icon-admin" aria-hidden="true">${shieldSvg}</span>
           <div>
-            <strong style="font-size: 0.88rem; color: #1e40af;">Akses Admin / Pengelola Aktif:</strong>
-            <span style="font-size: 0.82rem; color: #3b82f6;">Anda memiliki hak penuh untuk mengelola modul, mengedit materi, membuat butir soal, dan kartu flashcard.</span>
+            <strong class="editorial-status-title">Sesi Administrator Aktif</strong>
+            <span class="editorial-status-desc">Anda memiliki akses penuh mengelola modul ajar, bank soal, flashcard, serta laporan nilai siswa.</span>
           </div>
         </div>
-        <div style="display: flex; gap: 8px;">
-          <button onclick="navigateTo('admin')" style="background: #1e40af; border: none; color: #fff; padding: 6px 14px; border-radius: 9999px; font-size: 0.78rem; font-weight: 800; cursor: pointer;">
-            ⚙️ Buka Panel Pengelola
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button onclick="navigateTo('admin')" class="btn-status-dark">
+            Buka Panel Pengelola →
           </button>
-          <button onclick="switchUserRole('student')" style="background: #ffffff; border: 1.5px solid #1e40af; color: #1e40af; padding: 6px 14px; border-radius: 9999px; font-size: 0.78rem; font-weight: 800; cursor: pointer;">
-            👨‍🎓 Mode Siswa
+          <button onclick="switchUserRole('student')" class="btn-editorial-subtle">
+            Mode Siswa
           </button>
         </div>
       `;
     } else {
-      roleNoticeEl.style.background = "linear-gradient(135deg, #f0fdf4, #ecfdf5)";
-      roleNoticeEl.style.borderColor = "#a7f3d0";
       roleNoticeEl.innerHTML = `
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 1.5rem;">🎓</span>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span class="status-icon-box" aria-hidden="true">${slidersSvg}</span>
           <div>
-            <strong style="font-size: 0.88rem; color: #065f46;">Akses Siswa Aktif:</strong>
-            <span style="font-size: 0.82rem; color: #047857;">Anda dapat melihat, mempelajari, dan mengerjakan seluruh materi pembelajaran, kuis, dan latihan soal.</span>
+            <strong class="editorial-status-title">Sesi Pelajar Aktif</strong>
+            <span class="editorial-status-desc">Seluruh progres latihan, skor kuis, dan capaian EXP tersinkronisasi ke akun Anda.</span>
           </div>
         </div>
-        <div style="display: flex; gap: 8px;">
-          <button onclick="switchUserRole('admin')" style="background: #ffffff; border: 1.5px solid #059669; color: #059669; padding: 6px 14px; border-radius: 9999px; font-size: 0.78rem; font-weight: 800; cursor: pointer;">
-            🛡️ Beralih ke Mode Admin
+        <div>
+          <button onclick="switchUserRole('admin')" class="btn-status-dark">
+            Buka Panel Pengelola →
           </button>
         </div>
       `;
@@ -8057,331 +8053,110 @@ function renderHskModule() {
   const hskData = [
     {
       level: 1,
-      title: "HSK Level 1: Fondasi Mandarin Dasar",
-      icon: "🌱",
-      badgeBg: "#ecfdf5",
-      badgeColor: "#059669",
-      borderColor: "#a7f3d0",
-      categoryBadge: "HSK 1 • PEMULA",
+      cefr: "CEFR A1",
       vocabCount: "150 Kosakata",
-      masterKey: "hsk1_mastery",
-      desc: "Fondasi dasar bahasa Mandarin. Menguasai 150 kata umum, pinyin 4 nada, kata ganti, perkenalan diri, dan tata bahasa sederhana.",
-      grammar: ["Partikel Kepemilikan 的", "Predikat Adjektiva (S + 很 + Adj)", "Pertanyaan 吗 / 什么 / 几", "Kata Kerja Identitas 是"],
-      samples: [
-        { hanzi: "你好 (nǐ hǎo)", pinyin: "nǐ hǎo", meaning: "Halo / Apa kabar" },
-        { hanzi: "我是学生 (wǒ shì xuésheng)", pinyin: "wǒ shì xuésheng", meaning: "Saya adalah murid" },
-        { hanzi: "谢谢 (xièxie)", pinyin: "xiè xie", meaning: "Terima kasih" },
-        { hanzi: "现在几点？(xiànzài jǐ diǎn?)", pinyin: "xiànzài jǐ diǎn?", meaning: "Sekarang jam berapa?" }
-      ]
+      title: "Fondasi Mandarin Dasar",
+      desc: "Pengenalan pinyin 4 nada, sapaan harian, angka, dan kalimat sederhana.",
+      focus: "Pinyin 4 Nada · Partikel 的 · Pola 是 · Pertanyaan 吗",
+      stampClass: "hsk-lv-1"
     },
     {
       level: 2,
-      title: "HSK Level 2: Percakapan Sehari-hari",
-      icon: "🌿",
-      badgeBg: "#cff4fc",
-      badgeColor: "#0891b2",
-      borderColor: "#a5f3fc",
-      categoryBadge: "HSK 2 • PERCAKAPAN",
+      cefr: "CEFR A2",
       vocabCount: "300 Kosakata",
-      masterKey: "hsk2_mastery",
-      desc: "Komunikasi dasar situasi rutin sehari-hari: berbelanja, memesan makanan, menanyakan arah, dan menceritakan aktivitas.",
-      grammar: ["Kalimat Perbandingan 比 (bǐ)", "Progresif 在...呢", "Kata Penggolong 件 / 张 / 只", "Urutan Waktu 从...到..."],
-      samples: [
-        { hanzi: "苹果比西瓜便宜", pinyin: "Píngguǒ bǐ xīguā piányi", meaning: "Apel lebih murah dari semangka" },
-        { hanzi: "他在打电话呢", pinyin: "Tā zài dǎ diànhuà ne", meaning: "Dia sedang menelpon" },
-        { hanzi: "便宜一点吧", pinyin: "piányi yīdiǎn ba", meaning: "Murahkan sedikit dong" }
-      ]
+      title: "Komunikasi Sehari-hari",
+      desc: "Percakapan rutin seputar belanja, arah jalan, jadwal, dan perbandingan.",
+      focus: "Komparasi 比 · Progresif 在…呢 · Aspek 过 · Kata Penggolong",
+      stampClass: "hsk-lv-2"
     },
     {
       level: 3,
-      title: "HSK Level 3: Tata Bahasa Menengah & Cerita",
-      icon: "🌳",
-      badgeBg: "#dbeafe",
-      badgeColor: "#1d4ed8",
-      borderColor: "#bfdbfe",
-      categoryBadge: "HSK 3 • MENENGAH",
+      cefr: "CEFR B1",
       vocabCount: "600 Kosakata",
-      masterKey: "hsk3_mastery",
-      desc: "Kemahiran menengah untuk berkomunikasi lancar di Tiongkok saat liburan, studi, atau bekerja. Paham teks cerita pendek.",
-      grammar: ["Struktur Penekanan Objek 把 (bǐ)", "Konjungsi Meskipun...Tapi... (虽然...但是...)", "Pengulangan Kata Kerja (V一V)", "Komplemen Hasil (V + 到/见/完)"],
-      samples: [
-        { hanzi: "虽然很难，但是很有趣", pinyin: "Suīrán hěn nán, dànshì hěn yǒuqù", meaning: "Meskipun sulit tetapi sangat menarik" },
-        { hanzi: "请把门关上", pinyin: "Qǐng bǎ mén guānshàng", meaning: "Tolong tutup pintunya" },
-        { hanzi: "越做越好", pinyin: "Yuè zuò yuè hǎo", meaning: "Semakin dikerjakan semakin bagus" }
-      ]
+      title: "Tata Bahasa Menengah & Cerita",
+      desc: "Komunikasi lancar untuk studi, perjalanan, dan memahami bacaan pendek.",
+      focus: "Kalimat 把 · Konjungsi 虽然…但是… · Pelengkap Hasil",
+      stampClass: "hsk-lv-3"
     },
     {
       level: 4,
-      title: "HSK Level 4: Menengah Lanjutan & Diskusi Opini",
-      icon: "🍁",
-      badgeBg: "#f3e8ff",
-      badgeColor: "#6d28d9",
-      borderColor: "#ddd6fe",
-      categoryBadge: "HSK 4 • MENENGAH LANJUTAN",
+      cefr: "CEFR B2",
       vocabCount: "1.200 Kosakata",
-      masterKey: "hsk4_mastery",
-      desc: "Fasih berdiskusi berbagai topik sosial, pekerjaan, dan kebudayaan. Mampu membuat esai pendek dan memahami wacana umum.",
-      grammar: ["Kalimat Pasif 被 (bèi)", "Pola Bagaimanapun Juga (无论...都...)", "Konjungsi Meskipun (即使...也...)", "Idiom Chengyu Dasar"],
-      samples: [
-        { hanzi: "无论是顺境还是逆境", pinyin: "Wúlùn shì shùnjìng háishì nìjìng", meaning: "Baik dalam kondisi lancar maupun sulit" },
-        { hanzi: "钱包被偷了", pinyin: "Qiánbāo bèi tōu le", meaning: "Dompet telah dicuri (pasif)" },
-        { hanzi: "态度决定一切", pinyin: "Tàidù juédìng yīqiè", meaning: "Sikap menentukan segalanya" }
-      ]
+      title: "Diskusi Opini & Kalimat Pasif",
+      desc: "Berdiskusi topik sosial dan pekerjaan serta menyusun esai pendek.",
+      focus: "Kalimat Pasif 被 · Pola 无论…都… · Idiom Chengyu Dasar",
+      stampClass: "hsk-lv-4"
     },
     {
       level: 5,
-      title: "HSK Level 5: Fasih Opini, Artikel Berita & Bisnis",
-      icon: "🌸",
-      badgeBg: "#fce7f3",
-      badgeColor: "#be185d",
-      borderColor: "#fbcfe8",
-      categoryBadge: "HSK 5 • MAHIR",
+      cefr: "CEFR C1",
       vocabCount: "2.500 Kosakata",
-      masterKey: "hsk5_mastery",
-      desc: "Membaca artikel berita, laporan bisnis, pidato, dan menonton program TV tanpa hambatan. Fasih berargumen.",
-      grammar: ["Bahasa Resmi Penulisan (书面语)", "Konjungsi Formal (即便, 毫无, 旨在)", "Rangkaian Idiom Chengyu Bisnis", "Retorika Penegasan"],
-      samples: [
-        { hanzi: "合作共赢", pinyin: "Hézuò gòngyíng", meaning: "Kerja sama saling menguntungkan (win-win)" },
-        { hanzi: "科技创新改变生活", pinyin: "Kējì chuàngxīn gǎibiàn shēnghuó", meaning: "Inovasi sains & teknologi mengubah hidup" },
-        { hanzi: "毫无疑问", pinyin: "Háo wú yíwèn", meaning: "Tanpa keraguan lagi" }
-      ]
+      title: "Wacana Formal, Berita & Bisnis",
+      desc: "Memahami artikel berita, laporan bisnis, pidato, dan argumen terstruktur.",
+      focus: "Bahasa Tulis Resmi · Konjungsi Formal · Chengyu Bisnis",
+      stampClass: "hsk-lv-5"
     },
     {
       level: 6,
-      title: "HSK Level 6: Master Sastra, Akademik & AI",
-      icon: "👑",
-      badgeBg: "#fef3c7",
-      badgeColor: "#b45309",
-      borderColor: "#fde68a",
-      categoryBadge: "HSK 6 • MASTER / SASTRA",
+      cefr: "CEFR C2",
       vocabCount: "5.000+ Kosakata",
-      masterKey: "hsk6_mastery",
-      desc: "Tingkat tertinggi keahlian bahasa Mandarin. Memahami karya sastra klasik, jurnal akademik, dan ekspresi tingkat profesional.",
-      grammar: ["Kesusastraan & Chengyu Klasik", "Struktur Wacana Komposisi Akademik", "Kanal Metafora & Puisi", "Analisis Teks Kritis"],
-      samples: [
-        { hanzi: "海纳百川，有容乃大", pinyin: "Hǎinàbǎichuān, yǒu róng nǎi dà", meaning: "Laut menampung ratusan sungai, kebesaran dari toleransi" },
-        { hanzi: "独树一帜", pinyin: "Dú shù yī zhì", meaning: "Pelopor unik terdepan di bidangnya" },
-        { hanzi: "突飞猛进", pinyin: "Tū fēi měng jìn", meaning: "Maju berkembang sangat pesat" }
-      ]
+      title: "Kesusastraan & Analisis Kritis",
+      desc: "Penguasaan tingkat lanjut untuk sastra klasik, jurnal akademik, dan retorika.",
+      focus: "Idiom Sastra Klasik · Wacana Akademik · Metafora",
+      stampClass: "hsk-lv-6"
     }
   ];
 
-  const filteredHsk = currentHskFilterLevel === 'all' 
-    ? hskData 
+  const filteredHsk = currentHskFilterLevel === 'all'
+    ? hskData
     : hskData.filter(d => d.level === parseInt(currentHskFilterLevel));
 
   container.innerHTML = `
-    <!-- Top Filter Bar & Level Chips (Struktur Rapi HSK 1 - 6) -->
-    <div class="modern-banner-card" style="background: #ffffff; border-radius: 22px; padding: 1.6rem; box-shadow: 0 6px 20px rgba(0,0,0,0.03); margin-bottom: 1.5rem; border: 1px solid rgba(0,0,0,0.04);">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 1.2rem;">
-        <div>
-          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-            <span style="font-size: 1.3rem;">📚</span>
-            <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--dark-text); margin: 0;">
-              Kurikulum Silabus Materi HSK 1 - 6
-            </h3>
-            <span class="role-badge" style="background: #ecfdf5; color: #059669; font-weight: 800; font-size: 0.72rem; border-radius: 9999px;">Fokus Materi & Contoh Latihan</span>
-          </div>
-          <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;">
-            Pilih tingkatan level di bawah untuk mendalami materi tata bahasa ber-rumus, kosakata esensial ber-audio, dan contoh latihan interaktif terpandu.
-          </p>
-        </div>
-      </div>
-
-      <!-- Quick Level Filter Chips -->
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button class="bank-filter-chip ${currentHskFilterLevel === 'all' ? 'active' : ''}" onclick="filterHskPage('all')">
-          🌟 Semua Level (HSK 1 - 6)
+    <!-- Filter Level Ringkas -->
+    <div class="hsk-filter-strip">
+      <button class="bank-filter-chip ${currentHskFilterLevel === 'all' ? 'active' : ''}" onclick="filterHskPage('all')">
+        Semua Level
+      </button>
+      ${hskData.map(h => `
+        <button class="bank-filter-chip ${currentHskFilterLevel === h.level.toString() || currentHskFilterLevel === h.level ? 'active' : ''}" onclick="filterHskPage(${h.level})">
+          HSK ${h.level}
         </button>
-        ${hskData.map(h => `
-          <button class="bank-filter-chip ${currentHskFilterLevel === h.level.toString() || currentHskFilterLevel === h.level ? 'active' : ''}" onclick="filterHskPage(${h.level})">
-            ${h.icon} Level ${h.level} (${h.vocabCount})
-          </button>
-        `).join('')}
-      </div>
-    </div>
-
-    <!-- HSK Cards Grid (Struktur Rapi Berfokus Materi & Contoh Latihan - Bebas Kotak Kaku) -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
-      ${filteredHsk.map(item => `
-        <div class="modern-course-card" style="background: #ffffff; border-radius: 22px; padding: 1.5rem; box-shadow: 0 6px 20px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
-          <div>
-            <!-- Header Card -->
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.1rem;">
-              <div style="display: flex; align-items: center; gap: 14px;">
-                <div style="width: 52px; height: 52px; border-radius: 50%; background: ${item.badgeBg}; color: ${item.badgeColor}; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
-                  ${item.icon}
-                </div>
-                <div>
-                  <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
-                    <span class="role-badge" style="background: ${item.badgeBg}; color: ${item.badgeColor}; font-weight: 800; font-size: 0.72rem; border-radius: 9999px;">${item.categoryBadge}</span>
-                    <span style="font-size: 0.72rem; background: rgba(0,0,0,0.04); color: var(--text-muted); padding: 2px 8px; border-radius: 9999px; font-weight: 700;">${item.vocabCount}</span>
-                  </div>
-                  <h4 style="font-size: 1.1rem; font-weight: 800; color: var(--dark-text); margin-top: 4px;">${item.title}</h4>
-                </div>
-              </div>
-            </div>
-
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.1rem;">
-              ${item.desc}
-            </p>
-
-            <!-- Grammar Highlights Badge List -->
-            <div style="margin-bottom: 1.1rem;">
-              <div style="font-size: 0.78rem; font-weight: 800; color: var(--dark-text); margin-bottom: 6px; display: flex; align-items: center; gap: 4px;">
-                <span>📌</span> Tata Bahasa Utama:
-              </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                ${item.grammar.map(g => `
-                  <span style="font-size: 0.75rem; background: rgba(242, 114, 137, 0.08); color: var(--primary-pink); padding: 4px 10px; border-radius: 9999px; font-weight: 700;">${g}</span>
-                `).join('')}
-              </div>
-            </div>
-
-            <!-- Sample Vocab Audio List -->
-            <div style="background: rgba(0,0,0,0.02); border-radius: 16px; padding: 14px; margin-bottom: 1.25rem;">
-              <div style="font-size: 0.78rem; font-weight: 800; color: var(--primary-pink); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
-                <span>🔊 Contoh Kosakata & Pola Kalimat:</span>
-                <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: normal;">Klik audio untuk dengar</span>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 7px;">
-                ${item.samples.map(s => `
-                  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; border-bottom: 1px dashed rgba(0,0,0,0.06); padding-bottom: 5px;">
-                    <div style="min-width: 0; flex: 1;">
-                      <span style="font-family: var(--font-chinese); font-weight: bold; color: var(--dark-text); font-size: 0.95rem;">${s.hanzi}</span>
-                      <span style="color: var(--primary-pink); font-weight: 700; margin-left: 6px;">(${s.pinyin})</span>
-                      <span style="color: var(--text-muted); margin-left: 4px;">— ${s.meaning}</span>
-                    </div>
-                    <button class="btn-learn-outline" style="padding: 2px 8px; font-size: 0.75rem; border-radius: 99px; margin-left: 8px; flex-shrink: 0;" onclick="speakMandarin('${s.hanzi}', 0.85)" title="Putar Pelafalan Audio">
-                      🔊
-                    </button>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom Action Buttons: Hanya Berfokus Materi & Contoh Latihan -->
-          <div style="display: flex; gap: 8px; margin-top: 0.5rem; flex-wrap: wrap;">
-            <button class="btn-primary-sakura" style="flex: 1.2; padding: 10px 14px; font-size: 0.84rem; margin: 0; display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="openModuleDetailPage('mod-hsk-${item.level}', 'materi')">
-              📖 Pelajari Materi Lengkap
-            </button>
-            <button class="btn-learn-outline" style="flex: 1; padding: 10px 14px; font-size: 0.84rem; margin: 0; display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="openModuleDetailPage('mod-hsk-${item.level}', 'contoh')">
-              💡 Contoh Latihan
-            </button>
-          </div>
-        </div>
       `).join('')}
     </div>
 
-    <!-- HSK Roadmap & Level Comparison Chart -->
-    <div style="background: #ffffff; border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--card-shadow); margin-bottom: 2rem; border: 1.5px solid #f1f5f9;">
-      <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--dark-text); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px;">
-        <span style="color: var(--primary-pink);">🗺️</span> Struktur Silabus Kurikulum HSK 1 - 6
-      </h3>
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
-        Panduan berjenjang target kosakata, kompetensi berbicara, membaca, mendengar, menulis, dan padanan standar CEFR internasional.
-      </p>
+    <!-- Grid Kartu Materi HSK Simpel & Bersih -->
+    <div class="hsk-simple-grid">
+      ${filteredHsk.map(item => `
+        <article class="hsk-simple-card">
+          <div class="hsk-simple-top">
+            <span class="hsk-level-monogram ${item.stampClass}">HSK ${item.level}</span>
+            <span class="hsk-simple-meta">${item.cefr} · ${item.vocabCount}</span>
+          </div>
 
-      <div style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left;">
-          <thead>
-            <tr style="background: #fff0f3; color: var(--primary-pink); font-weight: 800; border-bottom: 2px solid #ffd8e0;">
-              <th style="padding: 10px 12px; border-radius: var(--radius-sm) 0 0 var(--radius-sm);">Tingkat HSK</th>
-              <th style="padding: 10px 12px;">Target Kosakata</th>
-              <th style="padding: 10px 12px;">Kemampuan Bahasa</th>
-              <th style="padding: 10px 12px;">Jam Studi</th>
-              <th style="padding: 10px 12px;">Setara CEFR</th>
-              <th style="padding: 10px 12px; text-align: center; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;">Akses Materi</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="border-bottom: 1px solid #f1f5f9;">
-              <td style="padding: 10px 12px; font-weight: bold; color: #10b981;">🌱 HSK Level 1</td>
-              <td style="padding: 10px 12px;">150 Kata</td>
-              <td style="padding: 10px 12px;">Memahami kalimat sederhana, pinyin 4 nada & sapaan dasar</td>
-              <td style="padding: 10px 12px;">30 - 40 Jam</td>
-              <td style="padding: 10px 12px;"><span class="role-badge" style="background: #ecfdf5; color: #059669;">CEFR A1</span></td>
-              <td style="padding: 10px 12px; text-align: center;">
-                <div style="display: flex; gap: 6px; justify-content: center;">
-                  <button class="btn-primary-sakura" style="padding: 4px 10px; font-size: 0.74rem; margin: 0;" onclick="openModuleDetailPage('mod-hsk-1', 'materi')">📖 Materi</button>
-                  <button class="btn-learn-outline" style="padding: 4px 10px; font-size: 0.74rem; margin: 0;" onclick="openModuleDetailPage('mod-hsk-1', 'contoh')">💡 Contoh</button>
-                </div>
-              </td>
-            </tr>
-            <tr style="border-bottom: 1px solid #f1f5f9; background: #fafafa;">
-              <td style="padding: 10px 12px; font-weight: bold; color: #06b6d4;">🌿 HSK Level 2</td>
-              <td style="padding: 10px 12px;">300 Kata</td>
-              <td style="padding: 10px 12px;">Komunikasi sehari-hari rutin, belanja & informasi pribadi</td>
-              <td style="padding: 10px 12px;">60 - 80 Jam</td>
-              <td style="padding: 10px 12px;"><span class="role-badge" style="background: #cff4fc; color: #0891b2;">CEFR A2</span></td>
-              <td style="padding: 10px 12px; text-align: center;">
-                <div style="display: flex; gap: 6px; justify-content: center;">
-                  <button class="btn-primary-sakura" style="padding: 4px 10px; font-size: 0.74rem; margin: 0;" onclick="openModuleDetailPage('mod-hsk-2', 'materi')">📖 Materi</button>
-                  <button class="btn-learn-outline" style="padding: 4px 10px; font-size: 0.74rem; margin: 0;" onclick="openModuleDetailPage('mod-hsk-2', 'contoh')">💡 Contoh</button>
-                </div>
-              </td>
-            </tr>
-            <tr style="border-bottom: 1px solid #f1f5f9;">
-              <td style="padding: 10px 12px; font-weight: bold; color: #3b82f6;">🌳 HSK Level 3</td>
-              <td style="padding: 10px 12px;">600 Kata</td>
-              <td style="padding: 10px 12px;">Berkomunikasi lancar untuk studi, wisata & cerita pendek</td>
-              <td style="padding: 10px 12px;">120 - 160 Jam</td>
-              <td style="padding: 10px 12px;"><span class="role-badge" style="background: #dbeafe; color: #1d4ed8;">CEFR B1</span></td>
-              <td style="padding: 10px 12px; text-align: center;">
-                <div style="display: flex; gap: 6px; justify-content: center;">
-                  <button class="btn-primary-sakura" style="padding: 4px 10px; font-size: 0.74rem; margin: 0;" onclick="openModuleDetailPage('mod-hsk-3', 'materi')">📖 Materi</button>
-                  <button class="btn-learn-outline" style="padding: 4px 10px; font-size: 0.74rem; margin: 0;" onclick="openModuleDetailPage('mod-hsk-3', 'contoh')">💡 Contoh</button>
-                </div>
-              </td>
-            </tr>
-            <tr style="border-bottom: 1px solid #f1f5f9; background: #fafafa;">
-              <td style="padding: 10px 12px; font-weight: bold; color: #8b5cf6;">🍁 HSK Level 4</td>
-              <td style="padding: 10px 12px;">1.200 Kata</td>
-              <td style="padding: 10px 12px;">Diskusi topik sosial, wacana opini & interaksi penutur asli</td>
-              <td style="padding: 10px 12px;">240 - 300 Jam</td>
-              <td style="padding: 10px 12px;"><span class="role-badge" style="background: #f3e8ff; color: #6d28d9;">CEFR B2</span></td>
-              <td style="padding: 10px 12px; text-align: center;">
-                <div style="display: flex; gap: 6px; justify-content: center;">
-                  <button class="btn-primary-sakura" style="padding: 4px 10px; font-size: 0.74rem; margin: 0;" onclick="openModuleDetailPage('mod-hsk-4', 'materi')">📖 Materi</button>
-                  <button class="btn-learn-outline" style="padding: 4px 10px; font-size: 0.74rem; margin: 0;" onclick="openModuleDetailPage('mod-hsk-4', 'contoh')">💡 Contoh</button>
-                </div>
-              </td>
-            </tr>
-            <tr style="border-bottom: 1px solid #f1f5f9;">
-              <td style="padding: 10px 12px; font-weight: bold; color: #ec4899;">🌸 HSK Level 5</td>
-              <td style="padding: 10px 12px;">2.500 Kata</td>
-              <td style="padding: 10px 12px;">Membaca artikel berita, wacana bisnis, film & retorika debat</td>
-              <td style="padding: 10px 12px;">450+ Jam</td>
-              <td style="padding: 10px 12px;"><span class="role-badge" style="background: #fce7f3; color: #be185d;">CEFR C1</span></td>
-              <td style="padding: 10px 12px; text-align: center;">
-                <div style="display: flex; gap: 6px; justify-content: center;">
-                  <button class="btn-primary-sakura" style="padding: 4px 10px; font-size: 0.74rem; margin: 0;" onclick="openModuleDetailPage('mod-hsk-5', 'materi')">📖 Materi</button>
-                  <button class="btn-learn-outline" style="padding: 4px 10px; font-size: 0.74rem; margin: 0;" onclick="openModuleDetailPage('mod-hsk-5', 'contoh')">💡 Contoh</button>
-                </div>
-              </td>
-            </tr>
-            <tr style="border-bottom: 1px solid #f1f5f9; background: #fafafa;">
-              <td style="padding: 10px 12px; font-weight: bold; color: #d97706;">👑 HSK Level 6</td>
-              <td style="padding: 10px 12px;">5.000+ Kata</td>
-              <td style="padding: 10px 12px;">Kemampuan master tingkat akademik, sastra klasik & ekspresi kritis</td>
-              <td style="padding: 10px 12px;">600+ Jam</td>
-              <td style="padding: 10px 12px;"><span class="role-badge" style="background: #fef3c7; color: #b45309;">CEFR C2</span></td>
-              <td style="padding: 10px 12px; text-align: center;">
-                <div style="display: flex; gap: 6px; justify-content: center;">
-                  <button class="btn-primary-sakura" style="padding: 4px 10px; font-size: 0.74rem; margin: 0;" onclick="openModuleDetailPage('mod-hsk-6', 'materi')">📖 Materi</button>
-                  <button class="btn-learn-outline" style="padding: 4px 10px; font-size: 0.74rem; margin: 0;" onclick="openModuleDetailPage('mod-hsk-6', 'contoh')">💡 Contoh</button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+          <h3 class="hsk-simple-title">${item.title}</h3>
+          <p class="hsk-simple-desc">${item.desc}</p>
+
+          <div class="hsk-simple-focus">
+            <span class="hsk-simple-focus-label">Fokus Inti</span>
+            <span class="hsk-simple-focus-text">${item.focus}</span>
+          </div>
+
+          <div class="hsk-simple-actions">
+            <button class="btn-primary-sakura" onclick="openModuleDetailPage('mod-hsk-${item.level}', 'materi')">
+              Pelajari Materi →
+            </button>
+            <button class="btn-learn-outline" onclick="openModuleDetailPage('mod-hsk-${item.level}', 'contoh')">
+              Contoh Soal
+            </button>
+          </div>
+        </article>
+      `).join('')}
     </div>
   `;
 
-  // Inisialisasi Canvas Interaktif Menulis
-  setTimeout(initWritingCanvas, 60);
+  if (typeof initWritingCanvas === 'function') {
+    setTimeout(initWritingCanvas, 60);
+  }
 }
 
 function clearAIText() {
@@ -10259,119 +10034,111 @@ function renderProfileModule() {
     <div class="profile-layout">
       <!-- Sidebar Profil -->
       <div class="profile-sidebar-card">
-        <h4 style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; margin-bottom: 1rem;">Akun Saya</h4>
-        <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
-          <li><button class="sidebar-link active" onclick="navigateTo('profil')">👤 Informasi Akun</button></li>
-          <li><button class="sidebar-link" onclick="openTargetSettingsModal()">⚙️ Target Belajar & Waktu</button></li>
-          <li><button class="sidebar-link" onclick="toggleDailyReminder()">🔔 Pengingat Harian ${getReminderStatusText()}</button></li>
-          <li><button class="sidebar-link" onclick="showToast('Fitur enkripsi akun aktif & aman 🛡️')">🔒 Keamanan & Data</button></li>
+        <h4 style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 0.85rem;">Akun Saya</h4>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 6px;">
+          <li><button class="sidebar-link active" onclick="navigateTo('profil')">Informasi Akun</button></li>
+          <li><button class="sidebar-link" onclick="openTargetSettingsModal()">Target Belajar &amp; Waktu</button></li>
+          <li><button class="sidebar-link" onclick="toggleDailyReminder()">Pengingat Harian ${getReminderStatusText()}</button></li>
+          <li><button class="sidebar-link" onclick="showToast('Enkripsi akun aktif dan data tersimpan aman')">Keamanan &amp; Data</button></li>
         </ul>
 
-        <h4 style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; margin: 1.5rem 0 1rem 0;">Pembelajaran</h4>
-        <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
-          <li><button class="sidebar-link" onclick="navigateTo('bank-soal')">📈 Progress Belajar</button></li>
-          <li><button class="sidebar-link" onclick="showToast('Riwayat belajar tersimpan rapi!')">⏱️ Riwayat Belajar</button></li>
-          <li><button class="sidebar-link" onclick="navigateTo('listening')">⭐ Materi Favorit</button></li>
+        <h4 style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; margin: 1.4rem 0 0.85rem 0;">Pembelajaran</h4>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 6px;">
+          <li><button class="sidebar-link" onclick="navigateTo('bank-soal')">Progress Belajar</button></li>
+          <li><button class="sidebar-link" onclick="showToast('Riwayat belajar tersinkronisasi rapi')">Riwayat Belajar</button></li>
+          <li><button class="sidebar-link" onclick="navigateTo('listening')">Materi Favorit</button></li>
         </ul>
 
-        <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px dashed #fae2e6;">
-          <button class="btn-learn-outline" style="width: 100%; color: var(--danger-color); border-color: #ffd4dc;" onclick="handleLogout()">
-            🚪 Keluar Akun
+        <div style="margin-top: 1.8rem; padding-top: 1rem; border-top: 1px solid var(--card-border);">
+          <button class="btn-learn-outline" style="width: 100%; color: var(--danger-color); border-color: rgba(230,57,70,0.28);" onclick="handleLogout()">
+            Keluar Akun
           </button>
         </div>
       </div>
 
       <!-- Main Profile & Analytics Area -->
       <div class="profile-main-content">
-        <!-- Hero Header Profile (Sesuai Mockup Gambar 5) -->
+        <!-- Hero Header Profile -->
         <div class="profile-hero-card">
-          <div style="display: flex; align-items: center; gap: 20px;">
-            <img src="${u.avatar}" alt="Panda Avatar" class="profile-badge-avatar">
+          <div style="display: flex; align-items: center; gap: 18px;">
+            <img src="${u.avatar}" alt="Avatar" class="profile-badge-avatar">
             <div>
               <div style="display: flex; align-items: center; gap: 10px;">
-                <h2 style="font-size: 1.8rem; font-weight: 800; color: var(--dark-text);">${u.name}</h2>
+                <h2 style="font-size: 1.65rem; font-weight: 800; color: var(--dark-text);">${u.name}</h2>
                 <span class="role-badge">${u.role.toUpperCase()}</span>
               </div>
-              <p style="font-size: 0.95rem; color: var(--primary-pink); font-style: italic; margin: 4px 0;">"${u.bio}"</p>
+              <p style="font-size: 0.9rem; color: var(--primary-pink); margin: 4px 0;">"${u.bio}"</p>
               <p style="font-size: 0.8rem; color: var(--text-muted);">Bergabung sejak ${u.joinDate} • Target: ${u.dailyTargetMinutes} Menit/hari</p>
             </div>
           </div>
-          <button class="btn-learn-outline" style="background: #fff;" onclick="openTargetSettingsModal()">
-            ✏️ Edit Target & Profil
+          <button class="btn-learn-outline" onclick="openTargetSettingsModal()">
+            Edit Target &amp; Profil
           </button>
         </div>
 
         <!-- 4 Summary Stats Cards -->
         <div class="profile-summary-grid">
-          <div class="stat-card">
-            <span style="font-size: 2rem;">🔥</span>
-            <div>
-              <div style="font-size: 1.4rem; font-weight: 800; color: var(--dark-text);">${u.streak}</div>
-              <div style="font-size: 0.78rem; color: var(--text-muted);">Hari Berturut-turut</div>
-            </div>
+          <div class="stat-card" style="flex-direction: column; align-items: flex-start; gap: 6px;">
+            <div style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted);">STREAK BELAJAR</div>
+            <div style="font-size: 1.6rem; font-weight: 800; color: var(--dark-text); line-height: 1.1;">${u.streak} Hari</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted);">Konsistensi berturut-turut</div>
           </div>
 
-          <div class="stat-card">
-            <span style="font-size: 2rem;">⭐</span>
-            <div>
-              <div style="font-size: 1.4rem; font-weight: 800; color: var(--dark-text);">${u.points}</div>
-              <div style="font-size: 0.78rem; color: var(--text-muted);">Poin Total</div>
-            </div>
+          <div class="stat-card" style="flex-direction: column; align-items: flex-start; gap: 6px;">
+            <div style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted);">TOTAL POIN</div>
+            <div style="font-size: 1.6rem; font-weight: 800; color: var(--dark-text); line-height: 1.1;">${u.points}</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted);">Akumulasi poin evaluasi</div>
           </div>
 
-          <div class="stat-card">
-            <span style="font-size: 2rem;">⏱️</span>
-            <div>
-              <div style="font-size: 1.4rem; font-weight: 800; color: var(--dark-text);">${u.studyHours} Jam</div>
-              <div style="font-size: 0.78rem; color: var(--text-muted);">Waktu Belajar Total</div>
-            </div>
+          <div class="stat-card" style="flex-direction: column; align-items: flex-start; gap: 6px;">
+            <div style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted);">DURASI BELAJAR</div>
+            <div style="font-size: 1.6rem; font-weight: 800; color: var(--dark-text); line-height: 1.1;">${u.studyHours} Jam</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted);">Waktu belajar kumulatif</div>
           </div>
 
-          <div class="stat-card">
-            <span style="font-size: 2rem;">📖</span>
-            <div>
-              <div style="font-size: 1.4rem; font-weight: 800; color: var(--dark-text);">${u.completedModules}</div>
-              <div style="font-size: 0.78rem; color: var(--text-muted);">Materi Selesai</div>
-            </div>
+          <div class="stat-card" style="flex-direction: column; align-items: flex-start; gap: 6px;">
+            <div style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted);">MATERI SELESAI</div>
+            <div style="font-size: 1.6rem; font-weight: 800; color: var(--dark-text); line-height: 1.1;">${u.completedModules}</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted);">Unit modul dituntaskan</div>
           </div>
         </div>
 
         <!-- Progress Skill Bars & Level Card -->
         <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.25rem;">
           <div class="interactive-panel">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-              <h4 style="font-size: 1.05rem; font-weight: 800;">Kemampuan Per Keterampilan</h4>
-              <span style="font-size: 0.8rem; color: var(--primary-pink); font-weight: 700; cursor: pointer;">Lihat detail →</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <h4 style="font-size: 1rem; font-weight: 800;">Kemampuan Per Keterampilan</h4>
+              <span style="font-size: 0.78rem; color: var(--primary-pink); font-weight: 700; cursor: pointer;" onclick="navigateTo('hsk')">Lihat silabus →</span>
             </div>
 
             <div style="display: flex; flex-direction: column; gap: 12px;">
               <div>
-                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700;">
-                  <span>🎧 Listening</span>
+                <div style="display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700;">
+                  <span>Listening (听力)</span>
                   <span style="color: var(--primary-pink);">Level 3 • ${u.progress.listening}%</span>
                 </div>
                 <div class="progress-bar-container"><div class="progress-bar-fill" style="width: ${u.progress.listening}%;"></div></div>
               </div>
 
               <div>
-                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700;">
-                  <span>🎙️ Speaking</span>
+                <div style="display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700;">
+                  <span>Speaking (口语)</span>
                   <span style="color: var(--primary-pink);">Level 2 • ${u.progress.speaking}%</span>
                 </div>
                 <div class="progress-bar-container"><div class="progress-bar-fill" style="width: ${u.progress.speaking}%;"></div></div>
               </div>
 
               <div>
-                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700;">
-                  <span>📖 Reading</span>
+                <div style="display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700;">
+                  <span>Reading (阅读)</span>
                   <span style="color: var(--primary-pink);">Level 3 • ${u.progress.reading}%</span>
                 </div>
                 <div class="progress-bar-container"><div class="progress-bar-fill" style="width: ${u.progress.reading}%;"></div></div>
               </div>
 
               <div>
-                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700;">
-                  <span>✍️ Writing</span>
+                <div style="display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700;">
+                  <span>Writing (书写)</span>
                   <span style="color: var(--primary-pink);">Level 2 • ${u.progress.writing}%</span>
                 </div>
                 <div class="progress-bar-container"><div class="progress-bar-fill" style="width: ${u.progress.writing}%;"></div></div>
@@ -10381,12 +10148,12 @@ function renderProfileModule() {
 
           <!-- Level Shield Card -->
           <div class="interactive-panel" style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-            <div style="width: 80px; height: 90px; background: #fff0f3; border: 2px solid #f27289; border-radius: 50% 50% 50% 50% / 12% 12% 88% 88%; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 0.6rem;">
-              <span style="font-size: 0.7rem; font-weight: 800; color: var(--primary-pink);">LEVEL</span>
-              <span style="font-size: 1.8rem; font-weight: 900; color: var(--primary-pink); line-height: 1;">${u.level}</span>
+            <div style="width: 76px; height: 84px; background: var(--primary-pink-light); border: 1.5px solid var(--primary-pink-border); border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+              <span style="font-size: 0.66rem; font-weight: 800; letter-spacing: 0.6px; color: var(--primary-pink);">LEVEL</span>
+              <span style="font-size: 1.75rem; font-weight: 900; color: var(--primary-pink); line-height: 1;">${u.level}</span>
             </div>
-            <h4 style="font-size: 1.1rem; font-weight: 800;">${u.levelTitle}</h4>
-            <p style="font-size: 0.82rem; color: var(--text-muted); margin: 4px 0 10px 0;">${u.exp} / ${u.maxExp} EXP</p>
+            <h4 style="font-size: 1.05rem; font-weight: 800;">${u.levelTitle}</h4>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 4px 0 10px 0;">${u.exp} / ${u.maxExp} EXP</p>
             <div class="progress-bar-container" style="width: 80%;"><div class="progress-bar-fill" style="width: ${(u.exp/u.maxExp)*100}%;"></div></div>
             <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;">Menuju Level ${u.level + 1}</span>
           </div>
@@ -10396,10 +10163,10 @@ function renderProfileModule() {
         <div class="interactive-panel">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
             <div>
-              <h4 style="font-size: 1.1rem; font-weight: 800;">📊 Grafik Waktu Belajar 7 Hari Terakhir</h4>
+              <h4 style="font-size: 1.05rem; font-weight: 800;">Grafik Waktu Belajar 7 Hari Terakhir</h4>
               <p style="font-size: 0.8rem; color: var(--text-muted);">Pantau konsistensi dan durasi belajar Mandarin Anda setiap hari.</p>
             </div>
-            <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary-pink);">
+            <div style="font-size: 0.84rem; font-weight: 700; color: var(--primary-pink);">
               Rata-rata: 41 Menit/Hari
             </div>
           </div>
@@ -10412,23 +10179,23 @@ function renderProfileModule() {
         <div class="interactive-panel">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 1rem;">
             <div>
-              <h4 style="font-size: 1.1rem; font-weight: 800; color: var(--dark-text);">📊 Riwayat Kuis &amp; Sinkronisasi Database (Cloud Sync)</h4>
-              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">
+              <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--dark-text);">Riwayat Kuis &amp; Sinkronisasi Database</h4>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">
                 <span style="display: inline-block; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 2px 10px; border-radius: 99px; font-weight: 700; font-size: 0.74rem;">
-                  ☁️ Tersinkron ke Database MySQL
+                  Tersinkron ke Database MySQL
                 </span>
                 ${u.lastSyncedAt ? `• Terakhir disinkron: ${new Date(u.lastSyncedAt).toLocaleString('id-ID')}` : ''}
               </p>
             </div>
             <button type="button" class="btn-learn-outline" style="margin: 0; padding: 8px 14px; font-size: 0.82rem;" onclick="UserManager.syncToServer(true)">
-              🔄 Sinkronkan Sekarang
+              Sinkronkan Sekarang
             </button>
           </div>
 
           <div style="overflow-x: auto;">
             ${(!u.quizHistory || u.quizHistory.length === 0) ? `
               <div style="text-align: center; padding: 1.5rem; background: var(--soft-bg, #f8fafc); border-radius: 12px; color: var(--text-muted); font-size: 0.86rem;">
-                Belum ada riwayat kuis tersimpan. Yuk kerjakan <strong>Quiz HSK</strong> untuk mencatat skor Anda secara otomatis ke database!
+                Belum ada riwayat kuis tersimpan. Kerjakan <strong>Quiz HSK</strong> untuk mencatat skor Anda secara otomatis ke database.
               </div>
             ` : `
               <table style="width: 100%; border-collapse: collapse; font-size: 0.84rem;">
@@ -10469,10 +10236,10 @@ function renderProfileModule() {
 
         <!-- Badges & Pencapaian -->
         <div>
-          <h4 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 1rem;">🏅 Pencapaian Belajar</h4>
+          <h4 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 1rem;">Pencapaian Belajar</h4>
           <div class="achievements-grid">
             <div class="achievement-item">
-              <span style="font-size: 1.8rem;">🌟</span>
+              <span class="achievement-code-badge">01</span>
               <div>
                 <h5 style="font-size: 0.92rem; font-weight: 800;">Pembelajar Rajin</h5>
                 <p style="font-size: 0.78rem; color: var(--text-muted);">Belajar selama 7 hari berturut-turut</p>
@@ -10481,7 +10248,7 @@ function renderProfileModule() {
             </div>
 
             <div class="achievement-item">
-              <span style="font-size: 1.8rem;">🎧</span>
+              <span class="achievement-code-badge">02</span>
               <div>
                 <h5 style="font-size: 0.92rem; font-weight: 800;">Pendengar Hebat</h5>
                 <p style="font-size: 0.78rem; color: var(--text-muted);">Menyelesaikan 10 latihan listening</p>
@@ -10490,7 +10257,7 @@ function renderProfileModule() {
             </div>
 
             <div class="achievement-item">
-              <span style="font-size: 1.8rem;">📖</span>
+              <span class="achievement-code-badge">03</span>
               <div>
                 <h5 style="font-size: 0.92rem; font-weight: 800;">Pembaca Cepat</h5>
                 <p style="font-size: 0.78rem; color: var(--text-muted);">Membaca 20 materi reading</p>
@@ -10499,7 +10266,7 @@ function renderProfileModule() {
             </div>
 
             <div class="achievement-item">
-              <span style="font-size: 1.8rem;">✍️</span>
+              <span class="achievement-code-badge">04</span>
               <div>
                 <h5 style="font-size: 0.92rem; font-weight: 800;">Penulis Pemula</h5>
                 <p style="font-size: 0.78rem; color: var(--text-muted);">Menyelesaikan 5 latihan goresan Hanzi</p>
@@ -10518,7 +10285,7 @@ function renderProfileModule() {
 
 let reminderActive = true;
 function getReminderStatusText() {
-  return reminderActive ? '(Aktif 🔔)' : '(Nonaktif)';
+  return reminderActive ? '(Aktif)' : '(Nonaktif)';
 }
 
 function toggleDailyReminder() {
@@ -12141,31 +11908,27 @@ function updateHomeDashboard() {
     </div>
 
     <!-- Daily Streak -->
-    <div class="stat-card">
-      <span style="font-size: 2.2rem;">🔥</span>
-      <div>
-        <div style="font-size: 1.6rem; font-weight: 800; color: var(--dark-text);">${u.streak || 1}</div>
-        <div style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.2;">Hari Belajar<br>Berturut-turut</div>
-      </div>
+    <div class="stat-card" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+      <div style="font-size: 0.68rem; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-muted);">STREAK BELAJAR</div>
+      <div style="font-size: 1.55rem; font-weight: 800; color: var(--dark-text); line-height: 1.15;">${u.streak || 1} Hari</div>
+      <div style="font-size: 0.76rem; color: var(--text-muted);">Konsisten berturut-turut</div>
     </div>
 
     <!-- Total Points -->
-    <div class="stat-card">
-      <span style="font-size: 2.2rem;">⭐</span>
-      <div>
-        <div style="font-size: 1.6rem; font-weight: 800; color: var(--dark-text);">${u.points || 0}</div>
-        <div style="font-size: 0.8rem; color: var(--text-muted);">Poin Kamu</div>
-      </div>
+    <div class="stat-card" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+      <div style="font-size: 0.68rem; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-muted);">TOTAL POIN</div>
+      <div style="font-size: 1.55rem; font-weight: 800; color: var(--dark-text); line-height: 1.15;">${u.points || 0}</div>
+      <div style="font-size: 0.76rem; color: var(--text-muted);">Poin kumulatif aktif</div>
     </div>
 
     <!-- Quote Hari Ini -->
     <div class="quote-card">
-      <span class="quote-tag">Quote Hari Ini</span>
+      <span class="quote-tag">Pepatah Harian</span>
       <div style="font-family: var(--font-chinese); font-size: 1.1rem; font-weight: bold; color: var(--dark-text); margin-bottom: 4px;">
         每天进步一点点！
       </div>
       <div style="font-size: 0.8rem; color: var(--text-muted); font-style: italic;">
-        "Maju sedikit demi sedikit setiap hari!" ❤️
+        "Maju sedikit demi sedikit setiap hari."
       </div>
     </div>
   `;
@@ -12173,29 +11936,27 @@ function updateHomeDashboard() {
   // Determine skill that needs the most attention (lowest score)
   if (recContainer) {
     const skills = [
-      { key: "listening", name: "🎧 Listening", page: "listening", score: prog.listening, tip: "Dengarkan lebih banyak audio percakapan penutur asli untuk melatih pendengaranmu!" },
-      { key: "speaking", name: "🎙️ Speaking", page: "speaking", score: prog.speaking, tip: "Latih pelafalan nada suara dan uji akurasi dengan AI Speech Recognition kami!" },
-      { key: "reading", name: "📖 Reading", page: "reading", score: prog.reading, tip: "Baca cerita pendek bilingual dan kerjakan kuis pemahaman teks!" },
-      { key: "writing", name: "✍️ Writing", page: "writing", score: prog.writing, tip: "Pelajari animasi urutan goresan Hanzi dan periksa esai dengan AI Grammar Checker!" }
+      { key: "listening", name: "Listening", page: "listening", score: prog.listening, tip: "Dengarkan lebih banyak audio percakapan penutur asli untuk melatih pendengaranmu." },
+      { key: "speaking", name: "Speaking", page: "speaking", score: prog.speaking, tip: "Latih pelafalan nada suara dan uji akurasi dengan AI Speech Recognition kami." },
+      { key: "reading", name: "Reading", page: "reading", score: prog.reading, tip: "Baca cerita pendek bilingual dan kerjakan kuis pemahaman teks." },
+      { key: "writing", name: "Writing", page: "writing", score: prog.writing, tip: "Pelajari animasi urutan goresan Hanzi dan periksa esai dengan AI Grammar Checker." }
     ];
     skills.sort((a, b) => a.score - b.score);
     const lowest = skills[0];
 
     recContainer.innerHTML = `
       <div class="adaptive-rec-card">
-        <div style="display: flex; align-items: center; gap: 14px;">
-          <div style="font-size: 2.2rem;">💡</div>
-          <div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <h4 style="font-size: 0.98rem; font-weight: 800; color: var(--dark-text);">Rekomendasi Belajar untuk ${u.name}:</h4>
-              <span class="role-badge" style="background: #fff0f3; color: var(--primary-pink);">${lowest.name} (${lowest.score}%)</span>
-            </div>
-            <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">
-              ${lowest.tip}
-            </p>
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="editorial-tag">REKOMENDASI BELAJAR</span>
+            <span class="role-badge" style="background: var(--primary-pink-light); color: var(--primary-pink);">${lowest.name} (${lowest.score}%)</span>
           </div>
+          <h4 style="font-size: 0.98rem; font-weight: 800; color: var(--dark-text); margin-top: 6px;">Fokus Selanjutnya untuk ${u.name}</h4>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">
+            ${lowest.tip}
+          </p>
         </div>
-        <button class="btn-primary-sakura" style="margin: 0; padding: 8px 18px; font-size: 0.85rem; white-space: nowrap;" onclick="navigateTo('${lowest.page}')">
+        <button class="btn-primary-sakura" style="margin: 0; padding: 9px 18px; font-size: 0.84rem; white-space: nowrap;" onclick="navigateTo('${lowest.page}')">
           Latih Sekarang →
         </button>
       </div>

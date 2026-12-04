@@ -275,7 +275,7 @@ if ($currentPage !== 'login.php') {
       }
       const btn = document.getElementById('admin-theme-toggle-btn');
       if (btn) {
-        btn.innerHTML = isDark ? '☀️ <span>Terang</span>' : '🌙 <span>Gelap</span>';
+        btn.innerHTML = isDark ? '<span>Tema Terang</span>' : '<span>Tema Gelap</span>';
       }
     }
 
@@ -304,24 +304,21 @@ if ($currentPage !== 'login.php') {
 <?php if ($currentPage != 'login.php'): ?>
   <aside class="admin-sidebar">
     <!-- Brand Header -->
-    <div style="padding: 0 20px 16px; border-bottom: 1px solid #fae2e6; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <span style="font-size: 1.6rem;">🌸</span>
-        <div>
-          <h2 style="color: var(--primary-pink); font-size: 1.15rem; font-weight: 800; margin: 0; line-height: 1.1;">Mandarinku</h2>
-          <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">Control Panel Pengelola</span>
-        </div>
+    <div style="padding: 0 20px 16px; border-bottom: 1px solid #e2e8f0; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+      <div>
+        <h2 style="color: var(--dark-text); font-size: 1.15rem; font-weight: 800; margin: 0; line-height: 1.1; letter-spacing: -0.3px;">Mandarinku</h2>
+        <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">Control Panel Pengelola</span>
       </div>
-      <button type="button" id="admin-theme-toggle-btn" class="theme-toggle-btn" onclick="toggleAdminTheme()" style="padding: 5px 10px; font-size: 0.75rem; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-weight: 700;">
-        🌙 <span>Gelap</span>
+      <button type="button" id="admin-theme-toggle-btn" class="theme-toggle-btn" onclick="toggleAdminTheme()" style="padding: 5px 10px; font-size: 0.74rem; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-weight: 700;">
+        <span>Tema Gelap</span>
       </button>
     </div>
 
     <!-- Admin Profile Badge -->
-    <div style="padding: 10px 14px; margin: 0 14px 16px; background: #fff0f3; border: 1px solid #fce7f3; border-radius: 12px;">
+    <div style="padding: 12px 14px; margin: 0 14px 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;">
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
-        <span style="font-size: 0.68rem; text-transform: uppercase; font-weight: 800; color: #1e40af; background: #eff6ff; padding: 2px 8px; border-radius: 6px;">ADMIN AKTIF</span>
-        <span style="font-size: 0.75rem; color: #10b981; font-weight: 700;">● Online</span>
+        <span style="font-size: 0.66rem; text-transform: uppercase; font-weight: 800; color: #1e40af; background: #eff6ff; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.4px;">ADMINISTRATOR</span>
+        <span style="font-size: 0.72rem; color: #10b981; font-weight: 700;">● Aktif</span>
       </div>
       <div style="font-weight: 800; color: var(--dark-text); font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><?= htmlspecialchars($_SESSION['admin_name'] ?? 'Administrator') ?></div>
       <div style="font-size: 0.74rem; color: var(--text-muted);"><?= htmlspecialchars($_SESSION['admin_email'] ?? 'admin@mandarinku.com') ?></div>
@@ -330,51 +327,51 @@ if ($currentPage !== 'login.php') {
     <!-- Navigation Menu Grouped -->
     <div class="admin-nav-scroll" style="padding: 0 10px;">
       <!-- Group 1: Ringkasan & Analitik -->
-      <div style="font-size: 0.68rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; padding: 6px 12px 4px; letter-spacing: 0.5px;">Ringkasan & Metrik</div>
-      <ul class="admin-menu" style="list-style: none; padding: 0; margin: 0 0 10px 0;">
+      <div style="font-size: 0.68rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; padding: 6px 12px 4px; letter-spacing: 0.5px;">Ringkasan &amp; Metrik</div>
+      <ul class="admin-menu" style="list-style: none; padding: 0; margin: 0 0 12px 0;">
         <li>
           <a href="<?= url('admin/index.php') ?>" class="<?= $currentPage == 'index.php' ? 'active' : '' ?>">
-            <span>📊</span> <span>Dashboard Utama</span>
+            <span>Dashboard Utama</span>
           </a>
         </li>
         <li>
           <a href="<?= url('admin/users.php') ?>" class="<?= $currentPage == 'users.php' ? 'active' : '' ?>">
-            <span>👥</span> <span>Kelola Pengguna Siswa</span>
+            <span>Kelola Pengguna Siswa</span>
           </a>
         </li>
       </ul>
 
       <!-- Group 2: Kurikulum & Materi -->
-      <div style="font-size: 0.68rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; padding: 6px 12px 4px; letter-spacing: 0.5px;">Kurikulum & Evaluasi</div>
-      <ul class="admin-menu" style="list-style: none; padding: 0; margin: 0 0 10px 0;">
+      <div style="font-size: 0.68rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; padding: 6px 12px 4px; letter-spacing: 0.5px;">Kurikulum &amp; Evaluasi</div>
+      <ul class="admin-menu" style="list-style: none; padding: 0; margin: 0 0 12px 0;">
         <li>
           <a href="<?= url('admin/modules.php') ?>" class="<?= $currentPage == 'modules.php' ? 'active' : '' ?>">
-            <span>📚</span> <span>Kelola Modul Ajar</span>
+            <span>Kelola Modul Ajar</span>
           </a>
         </li>
         <li>
           <a href="<?= url('admin/questions.php') ?>" class="<?= $currentPage == 'questions.php' ? 'active' : '' ?>">
-            <span>❓</span> <span>Kelola Bank Soal Kuis</span>
+            <span>Kelola Bank Soal Kuis</span>
           </a>
         </li>
         <li>
           <a href="<?= url('admin/flashcards.php') ?>" class="<?= $currentPage == 'flashcards.php' ? 'active' : '' ?>">
-            <span>🃏</span> <span>Kelola Flashcard HSK</span>
+            <span>Kelola Flashcard HSK</span>
           </a>
         </li>
       </ul>
 
       <!-- Group 3: Game & Fitur Cerdas -->
-      <div style="font-size: 0.68rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; padding: 6px 12px 4px; letter-spacing: 0.5px;">Fitur Interaktif & Game</div>
-      <ul class="admin-menu" style="list-style: none; padding: 0; margin: 0 0 10px 0;">
+      <div style="font-size: 0.68rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; padding: 6px 12px 4px; letter-spacing: 0.5px;">Fitur Interaktif &amp; Game</div>
+      <ul class="admin-menu" style="list-style: none; padding: 0; margin: 0 0 12px 0;">
         <li>
           <a href="<?= url('admin/game_arena.php') ?>" class="<?= $currentPage == 'game_arena.php' ? 'active' : '' ?>">
-            <span>🎮</span> <span>Kelola Game Arena</span>
+            <span>Kelola Game Arena</span>
           </a>
         </li>
         <li>
           <a href="<?= url('admin/fitur_cerdas.php') ?>" class="<?= $currentPage == 'fitur_cerdas.php' ? 'active' : '' ?>">
-            <span>💡</span> <span>Kelola Fitur Cerdas</span>
+            <span>Kelola Fitur Cerdas</span>
           </a>
         </li>
       </ul>
@@ -383,13 +380,14 @@ if ($currentPage !== 'login.php') {
       <div style="font-size: 0.68rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; padding: 6px 12px 4px; letter-spacing: 0.5px;">Navigasi Sistem</div>
       <ul class="admin-menu" style="list-style: none; padding: 0; margin: 0;">
         <li>
-          <a href="<?= url('index.php') ?>" target="_blank" style="color: #2563eb; background: #eff6ff; font-weight: 700; border-radius: 8px;">
-            <span>🌐</span> <span>Tinjau Web Siswa ↗</span>
+          <a href="<?= url('index.php') ?>" target="_blank" style="color: #2563eb; background: #eff6ff; font-weight: 700; border-radius: 8px; justify-content: space-between;">
+            <span>Tinjau Web Siswa</span>
+            <span>↗</span>
           </a>
         </li>
         <li>
           <a href="<?= url('admin/logout.php') ?>" style="color: #ef4444; font-weight: 700;">
-            <span>🚪</span> <span>Keluar (Logout)</span>
+            <span>Keluar (Logout)</span>
           </a>
         </li>
       </ul>

@@ -56,14 +56,30 @@ class GameFeaturesService
         return base_path('data/quiz_histories.json');
     }
 
+    protected function resolveWritableJsonPath(string $path): string
+    {
+        $dir = dirname($path);
+        if ((is_dir($dir) && is_writable($dir) && !getenv('VERCEL')) || (!is_dir($dir) && @mkdir($dir, 0777, true))) {
+            return $path;
+        }
+        $tmpDir = rtrim(sys_get_temp_dir(), '/\\') . '/mandarinku_data';
+        if (!is_dir($tmpDir)) {
+            @mkdir($tmpDir, 0777, true);
+        }
+        return $tmpDir . '/' . basename($path);
+    }
+
     protected function readJsonStore(string $path, array $default = []): array
     {
-        if (file_exists($path)) {
-            $raw = @file_get_contents($path);
-            if ($raw !== false) {
-                $decoded = json_decode($raw, true);
-                if (is_array($decoded)) {
-                    return $decoded;
+        $tmpPath = rtrim(sys_get_temp_dir(), '/\\') . '/mandarinku_data/' . basename($path);
+        foreach ([$tmpPath, $path] as $candidate) {
+            if (file_exists($candidate)) {
+                $raw = @file_get_contents($candidate);
+                if ($raw !== false) {
+                    $decoded = json_decode($raw, true);
+                    if (is_array($decoded)) {
+                        return $decoded;
+                    }
                 }
             }
         }
@@ -72,11 +88,12 @@ class GameFeaturesService
 
     protected function writeJsonStore(string $path, array $data): void
     {
-        $dir = dirname($path);
+        $target = $this->resolveWritableJsonPath($path);
+        $dir = dirname($target);
         if (!is_dir($dir)) {
             @mkdir($dir, 0777, true);
         }
-        @file_put_contents($path, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        @file_put_contents($target, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
     }
 
     protected function getDefaultSeedUsers(): array

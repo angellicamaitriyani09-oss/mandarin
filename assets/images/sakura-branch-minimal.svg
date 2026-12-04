@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 240" width="380" height="240" fill="none">
+  <!-- Flat Editorial Plum Blossom Branch (Modern Stationery Style) -->
+  <!-- Slender Warm Branches -->
+  <path d="M384 52 C328 58 286 84 234 106 C192 124 152 122 112 142" stroke="#B59F92" stroke-width="2" stroke-linecap="round"/>
+  <path d="M294 76 C272 52 248 42 216 38" stroke="#B59F92" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M222 110 C206 136 196 162 174 186" stroke="#C7B6AA" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Small Buds -->
+  <circle cx="132" cy="134" r="4.5" fill="#FDE2E6"/>
+  <circle cx="242" cy="44" r="4" fill="#F9BEC7"/>
+
+  <!-- Blossom 1 (Primary Right) -->
+  <g transform="translate(292,76) scale(0.96)">
+    <g fill="#FDE2E6">
+      <path d="M0 -2 C-10 -16 -12 -30 0 -32 C12 -30 10 -16 0 -2 Z"/>
+      <path d="M0 -2 C-10 -16 -12 -30 0 -32 C12 -30 10 -16 0 -2 Z" transform="rotate(72)"/>
+      <path d="M0 -2 C-10 -16 -12 -30 0 -32 C12 -30 10 -16 0 -2 Z" transform="rotate(144)"/>
+      <path d="M0 -2 C-10 -16 -12 -30 0 -32 C12 -30 10 -16 0 -2 Z" transform="rotate(216)"/>
+      <path d="M0 -2 C-10 -16 -12 -30 0 -32 C12 -30 10 -16 0 -2 Z" transform="rotate(288)"/>
+    </g>
+    <g stroke="#E54D62" stroke-width="1.1" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-9"/>
+      <line x1="0" y1="0" x2="8" y2="-3"/>
+      <line x1="0" y1="0" x2="5" y2="7"/>
+      <line x1="0" y1="0" x2="-5" y2="7"/>
+      <line x1="0" y1="0" x2="-8" y2="-3"/>
+    </g>
+    <circle cx="0" cy="0" r="2.8" fill="#E54D62"/>
+  </g>
+
+  <!-- Blossom 2 (Upper Twig) -->
+  <g transform="translate(216,38) scale(0.68) rotate(22)">
+    <g fill="#F9BEC7">
+      <path d="M0 -2 C-10 -16 -12 -30 0 -32 C12 -30 10 -16 0 -2 Z"/>
+      <path d="M0 -2 C-10 -16 -12 -30 0 -32 C12 -30 10 -16 0 -2 Z" transform="rotate(72)"/>
+      <path d="M0 -2 C-10 -16 -12 -30 0 -32 C12 -30 10 -16 0 -2 Z" transform="rotate(144)"/>
+      <path d="M0 -2 C-10 -16 -12 -30 0 -32 C12 -30 10 -16 0 -2 Z" transform="rotate(216)"/>
+      <path d="M0 -2 C-10 -16 -12 -30 0 -32 C12 -30 10 -16 0 -2 Z" transform="rotate(288)"/>
+    </g>
+    <circle cx="0" cy="0" r="3" fill="#E54D62"/>
+  </g>
+
+  <!-- Blossom 3 (Lower Twig) -->
+  <g transform="translate(174,186) scale(0.76) rotate(-14)">
+    <g fill="#FDE2E6">
+      <path d="M0 -2 C-10 -16 -12 -30 0 -32 C12 -30 10 -16 0 -2 Z"/>
+      <path d="M0 -2 C-10 -16 -12 -30 0 -32 C12 -30 10 -16 0 -2 Z" transform="rotate(72)"/>
+      <path d="M0 -2 C-10 -16 -12 -30 0 -32 C12 -30 10 -16 0 -2 Z" transform="rotate(144)"/>
+      <path d="M0 -2 C-10 -16 -12 -30 0 -32 C12 -30 10 -16 0 -2 Z" transform="rotate(216)"/>
+      <path d="M0 -2 C-10 -16 -12 -30 0 -32 C12 -30 10 -16 0 -2 Z" transform="rotate(288)"/>
+    </g>
+    <circle cx="0" cy="0" r="3" fill="#E54D62"/>
+  </g>
+
+  <!-- Flat Floating Petals -->
+  <path d="M98 92 C92 86 89 77 97 75 C105 77 103 86 98 92 Z" fill="#F9BEC7" opacity="0.7" transform="rotate(-28 98 84)"/>
+  <path d="M68 184 C63 179 60 171 67 169 C74 171 73 179 68 184 Z" fill="#FDE2E6" opacity="0.85" transform="rotate(24 68 176)"/>
+  <path d="M254 164 C249 159 247 152 253 150 C259 152 258 159 254 164 Z" fill="#F9BEC7" opacity="0.65" transform="rotate(40 254 157)"/>
+</svg>

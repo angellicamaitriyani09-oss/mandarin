@@ -1,11 +1,13 @@
     <section id="page-hsk" class="app-page">
-      <div class="module-header-banner">
+      <div class="module-header-banner module-header-open">
         <div>
-          <span class="role-badge" style="background: #ecfdf5; color: #059669;">🎓 Kurikulum Materi HSK 1 - 6</span>
-          <h2 class="module-header-title">Pusat Materi Pembelajaran & Contoh Latihan HSK 1 - 6</h2>
-          <p class="module-header-desc">Fokus mendalami materi ajar esensial, tata bahasa ber-rumus, kosakata inti ber-audio, dan contoh latihan interaktif terpandu dari level 1 sampai 6.</p>
+          <div class="kicker-inline">
+            <span class="kicker-dot"></span>
+            <span>KURIKULUM HSK 1 – 6</span>
+          </div>
+          <h2 class="module-header-title">Materi Pembelajaran HSK</h2>
+          <p class="module-header-desc">Pilih tingkatan level untuk mempelajari inti tata bahasa, kosakata terkurasi, dan latihan terpandu.</p>
         </div>
-        <img src="assets/images/panda-mascot.svg" alt="Panda HSK" style="width: 120px; height: auto;">
       </div>
 
       <div id="hsk-content-container"></div>

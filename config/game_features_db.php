@@ -9,10 +9,15 @@ $jsonFiturPath = __DIR__ . '/../data/fitur_cerdas_data.json';
 
 // Helper: Read JSON fallback safely
 function read_json_data($filePath, $default = []) {
-    if (file_exists($filePath)) {
-        $content = file_get_contents($filePath);
-        $data = json_decode($content, true);
-        if (is_array($data)) return $data;
+    $tmpPath = rtrim(sys_get_temp_dir(), '/\\') . '/mandarinku_data/' . basename($filePath);
+    foreach ([$tmpPath, $filePath] as $candidate) {
+        if (file_exists($candidate)) {
+            $content = @file_get_contents($candidate);
+            if ($content !== false) {
+                $data = json_decode($content, true);
+                if (is_array($data)) return $data;
+            }
+        }
     }
     return $default;
 }
@@ -20,10 +25,17 @@ function read_json_data($filePath, $default = []) {
 // Helper: Save JSON fallback safely
 function write_json_data($filePath, $data) {
     $dir = dirname($filePath);
-    if (!is_dir($dir)) {
+    $target = $filePath;
+    if (getenv('VERCEL') || (is_dir($dir) && !is_writable($dir))) {
+        $tmpDir = rtrim(sys_get_temp_dir(), '/\\') . '/mandarinku_data';
+        if (!is_dir($tmpDir)) {
+            @mkdir($tmpDir, 0777, true);
+        }
+        $target = $tmpDir . '/' . basename($filePath);
+    } elseif (!is_dir($dir)) {
         @mkdir($dir, 0777, true);
     }
-    file_put_contents($filePath, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    @file_put_contents($target, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 }
 
 // Inisialisasi Tabel MySQL jika database terhubung

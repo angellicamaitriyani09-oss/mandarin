@@ -1762,7 +1762,7 @@ window.MandarinkuExtras = {
     const st = this.getDailyMissionsState();
     const missions = [
       {
-        title: '📖 Baca & Selesaikan 1 Cerita HSK',
+        title: 'Baca & Selesaikan 1 Cerita HSK',
         current: Math.min(1, st.read_story || 0),
         target: 1,
         reward: '+20 EXP',
@@ -1770,7 +1770,7 @@ window.MandarinkuExtras = {
         onClick: "navigateTo('cerita')"
       },
       {
-        title: '🧠 Evaluasi 5 Kartu Flashcard SRS',
+        title: 'Evaluasi 5 Kartu Flashcard SRS',
         current: Math.min(5, st.srs_review || 0),
         target: 5,
         reward: '+25 EXP',
@@ -1778,7 +1778,7 @@ window.MandarinkuExtras = {
         onClick: "navigateTo('flashcard'); setFlashcardPageLevel('srs');"
       },
       {
-        title: '🧩 Selesaikan 2 Soal Susun Kalimat / Dikte',
+        title: 'Selesaikan 2 Soal Susun Kalimat / Dikte',
         current: Math.min(2, st.practice_extra || 0),
         target: 2,
         reward: '+30 EXP',
@@ -1788,18 +1788,16 @@ window.MandarinkuExtras = {
     ];
 
     container.innerHTML = `
-      <div style="background: linear-gradient(135deg, #ffffff 0%, #fff0f3 100%); border: 1.5px solid #fecdd3; border-radius: 18px; padding: 20px 24px; box-shadow: 0 6px 20px rgba(244, 63, 94, 0.06);">
+      <div class="editorial-missions-card" style="background: var(--card-bg); border: 1.5px solid var(--card-border); border-radius: 16px; padding: 20px 24px; box-shadow: none;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
           <div>
-            <span class="role-badge" style="background: #e11d48; color: #fff; font-size: 0.72rem; font-weight: 800; padding: 3px 10px;">
-              🎯 MISI HARIAN & STREAK BELAJAR
-            </span>
-            <h3 style="font-size: 1.15rem; font-weight: 900; color: #0f172a; margin: 4px 0 0 0;">
-              Target Belajar Harian Anda (${st.date})
+            <div class="kicker-inline"><span class="kicker-dot"></span><span>Misi Harian</span></div>
+            <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--dark-text); margin: 4px 0 0 0;">
+              Target Belajar Harian (${st.date})
             </h3>
           </div>
-          <button type="button" class="btn-primary-sakura" style="margin: 0; padding: 8px 18px; font-size: 0.82rem; background: ${st.checkinClaimed ? '#10b981' : 'linear-gradient(135deg, #ea580c, #c2410c)'};" onclick="MandarinkuExtras.claimDailyCheckin()" ${st.checkinClaimed ? 'disabled' : ''}>
-            ${st.checkinClaimed ? '✅ Check-In Hari Ini Selesai (+25 EXP)' : '🔥 Klaim Check-In Belajar Hari Ini (+25 EXP)'}
+          <button type="button" class="btn-primary-sakura" style="margin: 0; padding: 8px 16px; font-size: 0.82rem; background: ${st.checkinClaimed ? '#2F855A' : 'var(--primary-pink)'}; border-color: ${st.checkinClaimed ? '#2F855A' : 'var(--primary-pink)'};" onclick="MandarinkuExtras.claimDailyCheckin()" ${st.checkinClaimed ? 'disabled' : ''}>
+            ${st.checkinClaimed ? 'Check-In Selesai (+25 EXP)' : 'Klaim Check-In Harian (+25 EXP)'}
           </button>
         </div>
 
@@ -1808,21 +1806,21 @@ window.MandarinkuExtras = {
             const done = m.current >= m.target;
             const pct = Math.round((m.current / m.target) * 100);
             return `
-              <div style="background: #ffffff; border: 1.5px solid ${done ? '#6ee7b7' : '#e2e8f0'}; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+              <div style="background: var(--card-bg); border: 1.5px solid ${done ? '#9AD3B0' : 'var(--card-border)'}; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
                 <div>
                   <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
-                    <span style="font-size: 0.86rem; font-weight: 800; color: #0f172a;">${m.title}</span>
-                    <span style="font-size: 0.72rem; font-weight: 800; color: ${done ? '#059669' : '#ea580c'}; background: ${done ? '#ecfdf5' : '#fff7ed'}; padding: 2px 8px; border-radius: 99px;">
-                      ${done ? '✅ Selesai' : m.reward}
+                    <span style="font-size: 0.86rem; font-weight: 700; color: var(--dark-text);">${m.title}</span>
+                    <span style="font-size: 0.74rem; font-weight: 700; color: ${done ? '#2F855A' : '#E54D62'}; white-space: nowrap;">
+                      ${done ? 'Selesai' : m.reward}
                     </span>
                   </div>
-                  <div class="progress-bar-container" style="height: 8px; margin: 6px 0;">
-                    <div class="progress-bar-fill" style="width: ${pct}%; background: ${done ? '#10b981' : 'var(--primary-pink)'};"></div>
+                  <div class="progress-bar-container" style="height: 6px; margin: 6px 0;">
+                    <div class="progress-bar-fill" style="width: ${pct}%; background: ${done ? '#2F855A' : 'var(--primary-pink)'};"></div>
                   </div>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center;">
-                  <span style="font-size: 0.76rem; font-weight: 700; color: #64748b;">Progres: ${m.current}/${m.target}</span>
-                  <button type="button" class="btn-learn-outline" style="padding: 4px 10px; font-size: 0.75rem; margin: 0;" onclick="${m.onClick}">
+                  <span style="font-size: 0.76rem; font-weight: 600; color: var(--text-muted);">Progres: ${m.current}/${m.target}</span>
+                  <button type="button" class="btn-learn-outline" style="padding: 5px 11px; font-size: 0.75rem; margin: 0;" onclick="${m.onClick}">
                     ${m.actionLabel}
                   </button>
                 </div>

@@ -1,62 +1,58 @@
   <!-- ==========================================================================
-       MODERN WEBSITE FOOTER (Struktur Rapi, Sitemap Lengkap & Informatif)
+       MODERN WEBSITE FOOTER (Clean, Minimalist & Editorial Structure)
        ========================================================================== -->
   <footer class="main-footer">
     <div class="footer-top-container">
       <!-- Col 1: Brand & Identity -->
       <div class="footer-col footer-col-brand">
         <div class="footer-brand" onclick="navigateTo('beranda')">
-          <img src="assets/images/sakura-logo.svg" alt="Sakura Logo" class="brand-icon">
+          <img src="assets/images/sakura-logo.svg" alt="Mandarinku" class="brand-icon">
           <div>
             <div class="brand-title">Mandarinku</div>
-            <div class="brand-subtitle">Belajar Mandarin jadi mudah!</div>
+            <div class="brand-subtitle">Platform Pembelajaran Bahasa Mandarin</div>
           </div>
         </div>
         <p class="footer-brand-desc">
-          Platform pembelajaran bahasa Mandarin interaktif modern yang memadukan kurikulum HSK 1-6, pengenalan suara AI Voice Recognition, visualisasi goresan Hanzi, gamifikasi arena, dan mnemonik karakter.
+          Platform pembelajaran bahasa Mandarin terstruktur yang memadukan kurikulum HSK 1–6, evaluasi pengenalan suara AI, visualisasi urutan goresan karakter Hanzi, dan analitik capaian siswa.
         </p>
-        <div class="footer-mascot-pill">
-          <img src="assets/images/panda-mascot.svg" alt="Panda Mini" style="width: 26px; height: 26px;">
-          <span>🐼 Bersama Panda Belajar Setiap Hari!</span>
-        </div>
       </div>
 
       <!-- Col 2: Materi & 4 Keterampilan -->
       <div class="footer-col">
-        <h4 class="footer-heading">📚 Kurikulum & Materi</h4>
+        <h4 class="footer-heading">Kurikulum &amp; Materi</h4>
         <ul class="footer-links-list">
-          <li><a href="javascript:void(0)" onclick="navigateTo('hsk')">🎓 Modul Inti HSK 1 - 6</a></li>
-          <li><a href="javascript:void(0)" onclick="navigateTo('listening')">🎧 Listening (Mendengar Percakapan)</a></li>
-          <li><a href="javascript:void(0)" onclick="navigateTo('speaking')">🎙️ Speaking (AI Voice Recognition)</a></li>
-          <li><a href="javascript:void(0)" onclick="navigateTo('reading')">📖 Reading (Membaca Teks & Dialog)</a></li>
-          <li><a href="javascript:void(0)" onclick="navigateTo('writing')">✍️ Writing (Animasi Goresan Hanzi)</a></li>
-          <li><a href="javascript:void(0)" onclick="navigateTo('cerita')">🏮 Kumpulan Cerita & Fabel HSK</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('hsk')">Modul Inti HSK 1 – 6</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('listening')">Listening (Mendengar Percakapan)</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('speaking')">Speaking (AI Voice Recognition)</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('reading')">Reading (Membaca Teks &amp; Dialog)</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('writing')">Writing (Urutan Goresan Hanzi)</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('cerita')">Wacana &amp; Cerita HSK</a></li>
         </ul>
       </div>
 
       <!-- Col 3: Latihan & Game Arena -->
       <div class="footer-col">
-        <h4 class="footer-heading">🎯 Latihan & Game Arena</h4>
+        <h4 class="footer-heading">Evaluasi &amp; Latihan</h4>
         <ul class="footer-links-list">
-          <li><a href="javascript:void(0)" onclick="navigateTo('quiz')">🎯 Quiz Interaktif Berwaktu</a></li>
-          <li><a href="javascript:void(0)" onclick="navigateTo('bank-soal')">📋 Bank Soal Ujian Komprehensif</a></li>
-          <li><a href="javascript:void(0)" onclick="navigateTo('flashcard')">🃏 Flashcard Kosakata (SRS Anki)</a></li>
-          <li><a href="javascript:void(0)" onclick="navigateTo('latihan-ekstra')">🧩 Susun Kalimat & Dikte Audio</a></li>
-          <li><a href="javascript:void(0)" onclick="navigateTo('game-arena')">🎮 Arena Game (Pelatih Nada, Pasang Kata)</a></li>
-          <li><a href="javascript:void(0)" onclick="navigateTo('game-arena'); if(window.MandarinkuExtras) MandarinkuExtras.switchGameTab('memory');">🃏 Kartu Memori Balik 4x4 - 6x6</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('quiz')">Quiz Interaktif Berwaktu</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('bank-soal')">Bank Soal Ujian Komprehensif</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('flashcard')">Flashcard Kosakata (SRS)</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('latihan-ekstra')">Susun Kalimat &amp; Dikte Audio</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('game-arena')">Arena Latihan (Nada &amp; Kosakata)</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('game-arena'); if(window.MandarinkuExtras) MandarinkuExtras.switchGameTab('memory');">Kartu Memori Karakter</a></li>
         </ul>
       </div>
 
       <!-- Col 4: Fitur Pintar & Akses -->
       <div class="footer-col">
-        <h4 class="footer-heading">💡 Fitur Pintar & Akses</h4>
+        <h4 class="footer-heading">Perangkat Studi &amp; Akses</h4>
         <ul class="footer-links-list">
-          <li><a href="javascript:void(0)" onclick="navigateTo('fitur-pintar')">🧩 Anatomi Karakter & Mnemonik</a></li>
-          <li><a href="javascript:void(0)" onclick="navigateTo('fitur-pintar'); if(window.MandarinkuExtras) MandarinkuExtras.switchFiturPintarTab('colorizer');">🎨 Pewarna Nada Karakter Hanzi</a></li>
-          <li><a href="javascript:void(0)" onclick="navigateTo('cetak-hanzi')">🖨️ Cetak Lembar Tian Zi Ge (PDF)</a></li>
-          <li><a href="javascript:void(0)" onclick="if(window.MandarinkuExtras) MandarinkuExtras.openQuickDictModal()">🔍 Kamus Cepat HSK (Ctrl+K)</a></li>
-          <li><a href="javascript:void(0)" onclick="navigateTo('profil')">👤 Profil Siswa & e-Sertifikat</a></li>
-          <li><a href="javascript:void(0)" onclick="navigateTo('admin')" style="color: #2563eb; font-weight: 700;">🛡️ Panel Manajemen Pengelola</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('fitur-pintar')">Anatomi Karakter &amp; Mnemonik</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('fitur-pintar'); if(window.MandarinkuExtras) MandarinkuExtras.switchFiturPintarTab('colorizer');">Pewarna Nada Karakter Hanzi</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('cetak-hanzi')">Cetak Lembar Tian Zi Ge (PDF)</a></li>
+          <li><a href="javascript:void(0)" onclick="if(window.MandarinkuExtras) MandarinkuExtras.openQuickDictModal()">Kamus Cepat HSK (Ctrl+K)</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('profil')">Profil Siswa &amp; e-Sertifikat</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateTo('admin')">Panel Manajemen Pengelola</a></li>
         </ul>
       </div>
     </div>
@@ -65,11 +61,11 @@
       <div class="footer-bottom-content">
         <div class="footer-copy">
           © <?= date('Y') ?> <strong>Mandarinku</strong>. Seluruh hak cipta dilindungi undang-undang.
-          <span class="footer-badge-sys">⚡ Laragon Edition • v2.5 Modern</span>
+          <span class="footer-badge-sys">Laravel MVC Edition</span>
         </div>
         <div class="footer-bottom-actions">
           <button type="button" class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Kembali ke atas halaman">
-            <span>↑</span> <span>Ke Atas</span>
+            <span>↑ Ke Atas</span>
           </button>
         </div>
       </div>
